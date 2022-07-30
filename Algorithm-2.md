@@ -1,7 +1,7 @@
-# Introduction 
+# Design
 Algorithm 2 is tasked with **predicting** course offering class **capacities** for the scheduler. Its inputs are a schedule for a given year, historical course enrolment data and historical program enrolment data. The algorithm was implemented as a python package called 'capacityforecaster' which can be installed from testpypi using pip. 
 
-# Architecture
+## Architecture
 The following is a data flow diagram of the modules within the `capacityforecaster` python package.
 ![alt text](https://github.com/seng499-company2/Documentation/blob/main/imgs/Forcaster%20Module%20Architecture.png "Module Architecture")
 Each module has a specific purpose which will be explained in more detail below. Blue modules help with processing and directing data while the two red modules are the main forecasting modules used to predict capacities for class sizes. 
