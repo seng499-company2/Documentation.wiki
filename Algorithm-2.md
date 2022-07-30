@@ -29,7 +29,7 @@ Each module has a specific purpose which will be explained in more detail below.
 > Then it post-processes the data.
 > And finally does one last sanity check.
   
-## Module
+## Modules
 ### Pre-processor
 This modules purpose is to validate and process the input data (json converted to python dict) by converting it into an intermediary object that makes the data easier to work with for the other modules. 
 
