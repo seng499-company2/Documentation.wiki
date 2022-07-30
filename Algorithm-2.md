@@ -18,7 +18,7 @@ Each module has a specific purpose which will be explained in more detail below.
 ## Forecaster
 **API specification** can be found in the [integration page](https://github.com/seng499-company2/Documentation/wiki/Integration)
 
-***Basic flow of algorithm***
+***Basic Flow of Algorithm***
 1. Forecaster starts by 
    * validating the given inputs, 
    * computing bounds for max and min number of seats to assign, 
