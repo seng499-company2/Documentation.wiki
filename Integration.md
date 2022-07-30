@@ -13,7 +13,7 @@ forecast(course_enrolment, program_enrolment, schedule, force_flag, logging_leve
 ```
 * `course_enrolment` is a python list of dictionaries each for a historical course offering
 
-e.g. example has fields missing as it only includes the ones needed for this algorithm
+e.g. 
 ```python
 [
   {
@@ -28,6 +28,7 @@ e.g. example has fields missing as it only includes the ones needed for this alg
   }
 ]
 ```
+*example has fields missing as it only includes the ones needed for this algorithm
 ```python
 default = None #which signals forecaster to use its preloaded course enrolment data
 ````
@@ -54,7 +55,7 @@ default = None #which signals forecaster to use its preloaded program enrolment 
 ```
 * `schedule` is a python dictionary with entries for each semester containing a list of all course offerings.
 
-e.g. example has fields missing as it only includes the ones needed for this algorithm
+e.g. 
 ```python
 {
     "fall" :[
@@ -70,6 +71,7 @@ e.g. example has fields missing as it only includes the ones needed for this alg
     "summer" :[...],
 }
 ```
+*example has fields missing as it only includes the ones needed for this algorithm
 ```python
 default = None #which signals forecaster to use its preloaded course enrolment data
 ```
