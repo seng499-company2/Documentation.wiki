@@ -1,1 +1,134 @@
-blah
+# Introduction
+
+## Backend to Frontend
+
+## Backend to Algorithm 1
+
+## Backend to Algorithm 2
+This section assumes that the capacityforecaster python package has already been installed. If not yet installed, view the [Algorithm2](link alg2 wiki page here) wiki page under the "How to Install" subsection.
+
+capacityforecaster has a single API function call:
+```python
+forecast(course_enrolment, program_enrolment, schedule, force_flag, logging_level, cutoff_year)
+```
+* `course_enrolment` is a python list of dictionaries each for a historical course offering 
+e.g. example has fields missing as it only includes the ones needed for this algorithm
+```python
+[
+  {
+    "term": "202309",
+    "sequenceNumber": "A01",
+    "maximumEnrollment": 250,
+    "enrollment": 10,
+    "subjectCourse": "CSC225"
+  },
+  {
+    ...
+  }
+]
+```
+```python
+default = None #which signals forecaster to use its preloaded course enrolment data
+````
+* `program_enrolment` is a python dictionary of dictionaries with enteries for each years enrolment data
+e.g.
+```python
+{
+"2014" :
+    { "1" : 84,
+        "2" : 68,
+        "2T" : 8,
+        "3" : 54,
+        "4" : 21,
+        "5" : 17,
+        "6" : 4,
+        "7" : 1
+    },
+"2015" : {...}
+}
+```
+```python
+default = None #which signals forecaster to use its preloaded program enrolment data
+```
+* `schedule` is a python dictionary with entries for each semester containing a list of all course offerings.
+e.g. example has fields missing as it only includes the ones needed for this algorithm
+```python
+{
+    "fall" :[
+        {"course":{"code":"CSC225"}, 
+        "sections":[
+            {"capacity":10, "maxCapacity": 20},
+            {...}
+            ]
+        },
+        {...}
+        ],
+    "spring" :[...],
+    "summer" :[...],
+}
+```
+```python
+default = None #which signals forecaster to use its preloaded course enrolment data
+```
+* `force_flag` is an int that tells forecaster which algorithms to use for forecasting
+```python 
+int force_flag = 0 #force heuristic forecasting
+int force_flag = 1 #force statistical (ARIMA) forecasting
+int force_flag = 2 #automatic mode, dynamically decide which courses get which approach
+```
+```python
+default = 2 #automatic mode
+```
+* `logging_level` is an int which is stored in the following 5 logging variables starting from most verbose(Debug) to least(Critical)
+```python
+int logging_level = logging.Debug
+int logging_level = logging.Info
+int logging_level = logging.Warning
+int logging_level = logging.Error
+int logging_level = logging.Critical
+```
+```python
+default = logging.Info #automatic mode
+```
+
+* `cutoff_year` ????
+
+### Example Script
+In this example we are going forecast a schedule using pre-created inputs loaded from json files which can be found in the [data](add data dir link here) directory in the Algorithm 2 repo. It then reads the capacities from the schedule object and exports them to a csv file. This script assumes the package has already been installed via pip and it assumes the 3 input json files are in the same directory as this script.
+```python
+from forecaster.forecaster import forecast
+import json
+import csv
+
+def get_schedule_alg2_mock():
+    with open("2021Schedule.json") as json_file:
+        return json.load(json_file)
+
+def get_historic_course_data():
+    with open("historicCourseData2021.json") as json_file:
+        return json.load(json_file)
+
+def get_program_enrollment_data():
+    with open("programEnrollmentData.json") as json_file:
+        return json.load(json_file)
+
+historical_data = get_historic_course_data()
+previous_enrollment = get_program_enrollment_data()
+schedule = get_schedule_alg2_mock()
+
+schedule = forecast(historical_data, previous_enrollment, schedule, logging.Info)
+
+with open("schedule_w_capacities.json", "w") as outfile:
+	json_object = json.dump(schedule, outfile) 
+
+with open('schedule_capacities.csv', 'w', newline='') as file:
+	writer = csv.writer(file)
+
+	for term in schedule:
+		writer.writerow([term])
+		for course_offering in schedule[term]:
+			capacity = 0
+			for section in course_offering['sections']:
+				capacity += section['capacity']
+			writer.writerow([None,course_offering['course']['code'],capacity])
+```
