@@ -42,9 +42,11 @@ Our custom API acts as the application's interface between the Frontend UI and t
 
 ### Database Schemas
 
+
+
 ### Deployment
 
-## Development
+## Development Onboarding
 
 ### Prerequisites
 
