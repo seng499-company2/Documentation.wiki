@@ -1,16 +1,15 @@
-# Introduction
+# Backend to Frontend
 
-## Backend to Frontend
+# Backend to Algorithm 1
 
-## Backend to Algorithm 1
-
-## Backend to Algorithm 2
+# Backend to Algorithm 2
 This section assumes that the capacityforecaster python package has already been installed. If not yet installed, view the [Algorithm2](https://github.com/seng499-company2/Documentation/wiki/Algorithm-2) wiki page under the "Setup" subsection.
-
+## Forecaster Function
 capacityforecaster has a single API function call:
 ```python
 forecast(course_enrolment, program_enrolment, schedule, force_flag, logging_level, cutoff_year)
 ```
+### Forecaster Function Inputs
 * `course_enrolment` is a python list of dictionaries each for a historical course offering
 
 e.g. 
@@ -101,7 +100,7 @@ default = logging.Info #automatic mode
 default = None #no cutoff
 ```
 
-### Example Script
+## Example Script
 In this example we are going forecast a schedule using pre-created inputs loaded from json files which can be found in the [data](add data dir link here) directory in the Algorithm 2 repo. It then reads the capacities from the schedule object and exports them to a csv file. This script assumes the package has already been installed via pip and it assumes the 3 input json files are in the same directory as this script.
 ```python
 from forecaster.forecaster import forecast
