@@ -1,5 +1,5 @@
--Technologies used
--Architecture
--Design decisions
--Deployment
--etc.
+- Technologies used
+- Architecture
+- Design decisions
+- Deployment
+- etc.
