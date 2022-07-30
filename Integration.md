@@ -11,7 +11,8 @@ capacityforecaster has a single API function call:
 ```python
 forecast(course_enrolment, program_enrolment, schedule, force_flag, logging_level, cutoff_year)
 ```
-* `course_enrolment` is a python list of dictionaries each for a historical course offering 
+* `course_enrolment` is a python list of dictionaries each for a historical course offering
+
 e.g. example has fields missing as it only includes the ones needed for this algorithm
 ```python
 [
@@ -31,6 +32,7 @@ e.g. example has fields missing as it only includes the ones needed for this alg
 default = None #which signals forecaster to use its preloaded course enrolment data
 ````
 * `program_enrolment` is a python dictionary of dictionaries with enteries for each years enrolment data
+
 e.g.
 ```python
 {
@@ -51,6 +53,7 @@ e.g.
 default = None #which signals forecaster to use its preloaded program enrolment data
 ```
 * `schedule` is a python dictionary with entries for each semester containing a list of all course offerings.
+
 e.g. example has fields missing as it only includes the ones needed for this algorithm
 ```python
 {
