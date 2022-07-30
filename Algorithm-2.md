@@ -132,7 +132,7 @@ This package was designed with modularity in mind. As the diagram in the archite
 ### Output Guarantee
 One of the design decisions was to guarantee a capacity output even with no historical data. Given a valid input (correct schedule object) capacityforecaster will guarantee an output even with no historical data. Of course the more historical data is provided the better the forecasting.
 
-# Development Guide
+# Development
 ## Prerequisites
 **Python 3.8+**
 ## Setup
@@ -158,15 +158,16 @@ Once repo is cloned and dependencies installed:
 4. Run `cd test`
 5. Run `python -m pytest` to run all tests or run `python -m pytest <name of test file>.py` to run a specific test file
 
-## Style Guide
-Python programming using [PEP-8](https://pep8.org/)
-
 ## CI/CD
 Github actions is used for both continuous integrations (CI) and continuous deployment (CD). Two yaml files can be found in the [.github/workflows](https://github.com/seng499-company2/algorithm2/tree/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows) directory which each correspond to CI and CD. 
 
 [CI](https://github.com/seng499-company2/algorithm2/blob/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows/continuous_integrations.yml) involves running our tests on some different versions of python each time a push or merge(to master) is performed
 
 [CD](https://github.com/seng499-company2/algorithm2/blob/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows/continuous_%20deployment.yml) involves building the package and uploading it to test pypi each time a merge(to master) is performed
+## Style Guide
+Python programming using [PEP-8](https://pep8.org/)
+
+
 
 
 
