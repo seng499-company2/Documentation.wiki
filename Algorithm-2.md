@@ -129,15 +129,15 @@ The following are the python packages are used throughout for different uses:
 ## Prerequisites
 **Python 3.8+**
 ## Setup
-### Install package to use forecaster
+Install package to use forecaster
 1. Open terminal/cmd-prompt 
 2. Run `pip install -i https://test.pypi.org/simple/ capacityforecaster`
 
-### Upgrade package if package was updated to a newer version
+Upgrade package if package was updated to a newer version
 1. Open terminal/cmd-prompt 
 2. Run `python3 -m pip install --upgrade capacityforecaster`
 
-### Install repo for development
+Install repo for development
 1. Clone repo to local machine
 2. `cd` into repo on local machine in terminal/cmd-prompt 
 3. \*Optional\* create virtual environment for repo
@@ -151,7 +151,6 @@ Once repo is cloned and dependencies installed:
 4. Run `cd test`
 5. Run `python -m pytest` to run all tests or run `python -m pytest <name of test file>.py` to run a specific test file
 
-# Contribution Guide
 ## Style Guide
 Python programming using [PEP-8](pep8 link)
 
