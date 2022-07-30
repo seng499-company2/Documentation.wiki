@@ -161,8 +161,6 @@ Once repo is cloned and dependencies installed:
 ## Style Guide
 Python programming using [PEP-8](https://pep8.org/)
 
-Add features or forecasting methods following the modular format using python modules
-
 ## CI/CD
 Github actions is used for both continuous integrations (CI) and continuous deployment (CD). Two yaml files can be found in the [.github/workflows](https://github.com/seng499-company2/algorithm2/tree/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows) directory which each correspond to CI and CD. 
 
