@@ -1,4 +1,5 @@
 # Introduction 
+Algorithm 2 is tasked with predicting course offering class capacities for the scheduler. Its inputs are a schedule for a given year, historical course enrolment data and historical program enrolment data. The algorithm was implemented as a python package called 'capacityforecaster' which can be installed from testpypi using pip. 
 
 ## Architecture
 The following is a data flow diagram of the modules within the `capacityforecaster` python package.
@@ -84,6 +85,43 @@ The following are the python packages are used throughout for different uses:
 * `setuptools` used for uploading package to pypi
 
 ## How to Use
+Details on how to install and use the capacityforecaster package can be found in the [integrations page](link to integrations page) in this wiki.
+
+Each modules API functions have documentation written in the doc strings in the code.
+
+To develop on this package:
+1. Clone repo
+2. Create new branch to work on
+3. Make changes 
+4. Run `pip install .` from the home directory
+5. Create test files for new modules in the test directory named `test_<name of module>.py` and run `python -m pytest` from that directory
+
+Directory Structure:
+```
+/
+├── .github/workflows      #CI/CD github workflows
+├── data                   #Data used for testing
+│   ├── mock               #Mock data inputs
+│   └── real               #Realistic data inputs 
+├── src/forecaster
+│   ├── static_files       #Data used if no input data is provided
+│   ├── __init__.py
+│   ├── constants.py       #Stores all packages constants for easier maintainer editing
+│   ├── determination.py   
+│   ├── forecaster.py      #Main package function forecast, starting point of package
+│   ├── guarantor.py
+│   ├── heuristic.py
+│   ├── postprocessor.py
+│   ├── preprocessor.py
+│   └── statistical.py
+└── test                   #Test suite
+.gitignore
+LICENSE
+README.md                  
+pyproject.toml             #**********need to fill************** 
+requirements.txt           #Package dependencies
+setup.py                   #**********need to fill**************
+```
 
 ## How to Install 
 ### Install package to use forecaster
@@ -101,6 +139,11 @@ The following are the python packages are used throughout for different uses:
 4. Run `pip install -r requirements.txt`
 
 ## Design Decisions 
+### Modularity
+This package was designed with modularity in mind. As the diagram in the architecture section shows there are four helper modules that are designed to aid the forecasting modules with data validation, processing, and verification. The two forecasting modules are basically two options for how the capacities are forecasted. These are dynamically chosen for which courses to forecast depending on input data but they can also be manually overridden to use or another. These could also easily be swapped out for another forecasting module should a better option be developed in the future
+
+### Output Guarantee
+One of the design decisions was to guarantee a capacity output even with no historical data. Given a valid input (correct schedule object) capacityforecaster will guarantee an output even with no historical data. Of course the more historical data is provided the better the forecasting.
 
 ## Test
 Once repo is cloned:
