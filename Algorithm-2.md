@@ -19,15 +19,15 @@ Each module has a specific purpose which will be explained in more detail below.
 **API specification** can be found in the [integration page](https://github.com/seng499-company2/Documentation/wiki/Integration)
 
 ***Basic flow of algorithm***
-> Forecaster starts by 
-* validating the given inputs, 
-* computing bounds for max and min number of seats to assign, 
-* and preprocessing the inputs.
-> It then determines which courses should use the statistical or heuristic approach.
-> Then it forecasts capacities using determined approaches.
-> After it does a check to make sure all values make sense.
-> Then it post-processes the data.
-> And finally does one last sanity check.
+1. Forecaster starts by 
+   * validating the given inputs, 
+   * computing bounds for max and min number of seats to assign, 
+   * and preprocessing the inputs.
+2. It then determines which courses should use the statistical or heuristic approach.
+3. Then it forecasts capacities using determined approaches.
+4. After it does a check to make sure all values make sense.
+5. Then it post-processes the data.
+6. And finally does one last sanity check.
   
 ## Modules
 ### Pre-processor
