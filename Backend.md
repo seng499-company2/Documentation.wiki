@@ -41,10 +41,15 @@ Our custom API acts as the application's interface between the Frontend UI and t
 
 
 ### Database Schemas
-
+TODO
 
 
 ### Deployment
+#### AWS EC2 Instance (Prod)
+...
+
+#### CI/CD Pipeline
+...
 
 ## Development Onboarding
 
