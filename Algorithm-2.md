@@ -16,7 +16,7 @@ The following is a data flow diagram of the modules within the `capacityforecast
 Each module has a specific purpose which will be explained in more detail below. Blue modules help with processing and directing data while the two red modules are the main forecasting modules used to predict capacities for class sizes. 
 
 ## Forecaster
-**API specification** can be found in the [integration page](link to integration page)
+**API specification** can be found in the [integration page](https://github.com/seng499-company2/Documentation/wiki/Integration)
 
 ***Basic flow of algorithm***
 > Forecaster starts by 
@@ -159,7 +159,7 @@ Once repo is cloned and dependencies installed:
 5. Run `python -m pytest` to run all tests or run `python -m pytest <name of test file>.py` to run a specific test file
 
 ## Style Guide
-Python programming using [PEP-8](pep8 link)
+Python programming using [PEP-8](https://pep8.org/)
 
 Add features or forecasting methods following the modular format using python modules
 
