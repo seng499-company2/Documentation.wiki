@@ -1,0 +1,63 @@
+# Frontend
+The client-facing system.
+
+## Design
+
+### Technologies used
+- In README
+
+### Architecture
+- Sends request to the backend from the client (browser)
+- Login/Logout requests are proxied through our own API (see /pages/api/) to control auth token cookie.
+
+### Design decisions
+- NextJS (known for SSR) but mostly using client-side rendering due to authentication and time constraints
+- Login/Logout requests through our own API is not strictly necessary but was faster than communicating our requirements to the backend team when time was a factor.
+
+### Deployment
+Deployed as containerized NextJS applications to [Google Cloud Run](https://cloud.google.com/run) (GCR) which handles scaling, logging, metrics etc...
+
+
+## Development
+
+### Prerequisites
+- In README (NodeJS etc...)
+
+### Setup
+- See README (copy instructions here)
+- Add `cp .example.env.local .env.local` command to instructions (provides API URL to app)
+
+### Running Locally
+- See README (copy instructions here, pretty much just `npm run dev`)
+
+### Testing
+- No automated testing. For future: [Playwright](https://playwright.dev/) is a good E2E testing library, [Jest](https://jestjs.io/) or [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) are good for unit/integration tests.
+### Deployment
+- Pushes (merged PRs, ideally) to dev or main trigger deployments.
+
+### CI/CD
+CI - GitHub Actions 
+https://github.com/seng499-company2/front-end/blob/main/.github/workflows/ci.yml
+- Builds
+- Lints
+- Checks code style (prettier)
+
+CD - [Google Cloud Platform](https://cloud.google.com/)
+https://github.com/seng499-company2/front-end/blob/main/.github/workflows/cloud-run-deploy.yml
+
+Deploys a containerized app to GCR
+
+![Screenshot 2022-07-30 095032](https://user-images.githubusercontent.com/38937780/181933718-f63a5d90-5fe6-4e65-8442-48552892fd1a.jpg)
+The two deployed apps for dev and main branches
+
+![Screenshot 2022-07-30 094836](https://user-images.githubusercontent.com/38937780/181933707-1e8d905d-c415-4161-85d2-529a9fa1871d.jpg)
+Metrics (move to Appendix?)
+
+![Screenshot 2022-07-30 094958](https://user-images.githubusercontent.com/38937780/181933714-2991e388-2aa5-404b-914b-558c174f6394.jpg)
+Logs (appendix?)
+
+
+
+
+### Style Guide 
+prettier, config here https://github.com/seng499-company2/front-end/blob/main/.prettierrc)
