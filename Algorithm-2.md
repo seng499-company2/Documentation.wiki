@@ -1,11 +1,26 @@
 # Introduction 
-Algorithm 2 is tasked with predicting course offering class capacities for the scheduler. Its inputs are a schedule for a given year, historical course enrolment data and historical program enrolment data. The algorithm was implemented as a python package called 'capacityforecaster' which can be installed from testpypi using pip. 
+Algorithm 2 is tasked with **predicting** course offering class **capacities** for the scheduler. Its inputs are a schedule for a given year, historical course enrolment data and historical program enrolment data. The algorithm was implemented as a python package called 'capacityforecaster' which can be installed from testpypi using pip. 
 
-## Architecture
+# Architecture
 The following is a data flow diagram of the modules within the `capacityforecaster` python package.
 ![alt text](https://github.com/seng499-company2/Documentation/blob/main/imgs/Forcaster%20Module%20Architecture.png "Module Architecture")
 Each module has a specific purpose which will be explained in more detail below. Blue modules help with processing and directing data while the two red modules are the main forecasting modules used to predict capacities for class sizes. 
 
+## Forecaster
+**API specification** can be found in the [integration page](link to integration page)
+
+***Basic flow of algorithm***
+> Forecaster starts by 
+* validating the given inputs, 
+* computing bounds for max and min number of seats to assign, 
+* and preprocessing the inputs.
+> It then determines which courses should use the statistical or heuristic approach.
+> Then it forecasts capacities using determined approaches.
+> After it does a check to make sure all values make sense.
+> Then it post-processes the data.
+> And finally does one last sanity check.
+  
+## Module Documentation
 ### Pre-processor
 This modules purpose is to validate and process the input data (json converted to python dict) by converting it into an intermediary object that makes the data easier to work with for the other modules. 
 
@@ -75,28 +90,7 @@ Its tasks are to:
 
 Further documentation can be found in the code: [postprocessor.py](https://github.com/seng499-company2/algorithm2/blob/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/src/forecaster/postprocessor.py)
 
-## Technologies Used
-This entire repo is a python package so all contents are related to that. This repo also contains files related to CI/CD and the necessary files related to uploading the package to test pypi.
-
-The following are the python packages are used throughout for different uses:
-* `pytest` used for testing
-* `jsonpickle` used for json formatting
-* `pmdarima` used for statistical module
-* `setuptools` used for uploading package to pypi
-
-## How to Use
-Details on how to install and use the capacityforecaster package can be found in the [integrations page](link to integrations page) in this wiki.
-
-Each modules API functions have documentation written in the doc strings in the code.
-
-To develop on this package:
-1. Clone repo
-2. Create new branch to work on
-3. Make changes 
-4. Run `pip install .` from the home directory
-5. Create test files for new modules in the test directory named `test_<name of module>.py` and run `python -m pytest` from that directory
-
-Directory Structure:
+## Directory Structure
 ```
 /
 ├── .github/workflows      #CI/CD github workflows
@@ -122,8 +116,19 @@ pyproject.toml             #**********need to fill**************
 requirements.txt           #Package dependencies
 setup.py                   #**********need to fill**************
 ```
+## Technologies Used
+This entire repo is a python package so all contents are related to that. This repo also contains files related to CI/CD and the necessary files related to uploading the package to test pypi.
 
-## How to Install 
+The following are the python packages are used throughout for different uses:
+* `pytest` used for testing
+* `jsonpickle` used for json formatting
+* `pmdarima` used for statistical module
+* `setuptools` used for uploading package to pypi
+
+# Development Guide
+## Prerequisites
+**Python 3.8+**
+## Setup
 ### Install package to use forecaster
 1. Open terminal/cmd-prompt 
 2. Run `pip install -i https://test.pypi.org/simple/ capacityforecaster`
@@ -138,20 +143,19 @@ setup.py                   #**********need to fill**************
 3. \*Optional\* create virtual environment for repo
 4. Run `pip install -r requirements.txt`
 
-## Design Decisions 
-### Modularity
-This package was designed with modularity in mind. As the diagram in the architecture section shows there are four helper modules that are designed to aid the forecasting modules with data validation, processing, and verification. The two forecasting modules are basically two options for how the capacities are forecasted. These are dynamically chosen for which courses to forecast depending on input data but they can also be manually overridden to use or another. These could also easily be swapped out for another forecasting module should a better option be developed in the future
-
-### Output Guarantee
-One of the design decisions was to guarantee a capacity output even with no historical data. Given a valid input (correct schedule object) capacityforecaster will guarantee an output even with no historical data. Of course the more historical data is provided the better the forecasting.
-
 ## Test
-Once repo is cloned:
+Once repo is cloned and dependencies installed:
 1. Open terminal/cmd-prompt
 2. Navigate to repo
 3. Run `pip install .`
 4. Run `cd test`
 5. Run `python -m pytest` to run all tests or run `python -m pytest <name of test file>.py` to run a specific test file
+
+# Contribution Guide
+## Style Guide
+Python programming using [PEP-8](pep8 link)
+
+Add features or forecasting methods following the modular format using python modules
 
 ## CI/CD
 Github actions is used for both continuous integrations (CI) and continuous deployment (CD). Two yaml files can be found in the [.github/workflows](https://github.com/seng499-company2/algorithm2/tree/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows) directory which each correspond to CI and CD. 
@@ -159,3 +163,12 @@ Github actions is used for both continuous integrations (CI) and continuous depl
 [CI](https://github.com/seng499-company2/algorithm2/blob/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows/continuous_integrations.yml) involves running our tests on some different versions of python each time a push or merge(to master) is performed
 
 [CD](https://github.com/seng499-company2/algorithm2/blob/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows/continuous_%20deployment.yml) involves building the package and uploading it to test pypi each time a merge(to master) is performed
+
+# Design Decisions 
+## Modularity
+This package was designed with modularity in mind. As the diagram in the architecture section shows there are four helper modules that are designed to aid the forecasting modules with data validation, processing, and verification. The two forecasting modules are basically two options for how the capacities are forecasted. These are dynamically chosen for which courses to forecast depending on input data but they can also be manually overridden to use or another. These could also easily be swapped out for another forecasting module should a better option be developed in the future
+
+## Output Guarantee
+One of the design decisions was to guarantee a capacity output even with no historical data. Given a valid input (correct schedule object) capacityforecaster will guarantee an output even with no historical data. Of course the more historical data is provided the better the forecasting.
+
+
