@@ -1,0 +1,5 @@
+-Technologies used
+-Architecture
+-Design decisions
+-Deployment
+-etc.
