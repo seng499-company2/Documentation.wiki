@@ -96,7 +96,10 @@ int logging_level = logging.Critical
 default = logging.Info #automatic mode
 ```
 
-* `cutoff_year` ????
+* `cutoff_year` is an int which tells the forecaster to only use historical data up to that year (eg 2018)
+```python
+default = None #no cutoff
+```
 
 ### Example Script
 In this example we are going forecast a schedule using pre-created inputs loaded from json files which can be found in the [data](add data dir link here) directory in the Algorithm 2 repo. It then reads the capacities from the schedule object and exports them to a csv file. This script assumes the package has already been installed via pip and it assumes the 3 input json files are in the same directory as this script.
