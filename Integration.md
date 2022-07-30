@@ -5,7 +5,7 @@
 ## Backend to Algorithm 1
 
 ## Backend to Algorithm 2
-This section assumes that the capacityforecaster python package has already been installed. If not yet installed, view the [Algorithm2](link alg2 wiki page here) wiki page under the "How to Install" subsection.
+This section assumes that the capacityforecaster python package has already been installed. If not yet installed, view the [Algorithm2](https://github.com/seng499-company2/Documentation/wiki/Algorithm-2) wiki page under the "Setup" subsection.
 
 capacityforecaster has a single API function call:
 ```python
