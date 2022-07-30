@@ -121,9 +121,9 @@ Further documentation can be found in the code: [postprocessor.py](https://githu
 .gitignore
 LICENSE
 README.md                  
-pyproject.toml             #**********need to fill************** 
+pyproject.toml             #Used for setup.py to hold dependencies 
 requirements.txt           #Package dependencies
-setup.py                   #**********need to fill**************
+setup.py                   #Used for building package for pypi
 ```
 ## Design Decisions 
 ### Modularity
