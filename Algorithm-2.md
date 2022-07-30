@@ -1,6 +1,15 @@
 # Design
 Algorithm 2 is tasked with **predicting** course offering class **capacities** for the scheduler. Its inputs are a schedule for a given year, historical course enrolment data and historical program enrolment data. The algorithm was implemented as a python package called 'capacityforecaster' which can be installed from testpypi using pip. 
 
+## Technologies Used
+This entire repo is a python package so all contents are related to that. This repo also contains files related to CI/CD and the necessary files related to uploading the package to test pypi.
+
+The following are the python packages are used throughout for different uses:
+* `pytest` used for testing
+* `jsonpickle` used for json formatting
+* `pmdarima` used for statistical module
+* `setuptools` used for uploading package to pypi
+
 ## Architecture
 The following is a data flow diagram of the modules within the `capacityforecaster` python package.
 ![alt text](https://github.com/seng499-company2/Documentation/blob/main/imgs/Forcaster%20Module%20Architecture.png "Module Architecture")
@@ -20,7 +29,7 @@ Each module has a specific purpose which will be explained in more detail below.
 > Then it post-processes the data.
 > And finally does one last sanity check.
   
-## Module Documentation
+## Module
 ### Pre-processor
 This modules purpose is to validate and process the input data (json converted to python dict) by converting it into an intermediary object that makes the data easier to work with for the other modules. 
 
@@ -116,14 +125,12 @@ pyproject.toml             #**********need to fill**************
 requirements.txt           #Package dependencies
 setup.py                   #**********need to fill**************
 ```
-## Technologies Used
-This entire repo is a python package so all contents are related to that. This repo also contains files related to CI/CD and the necessary files related to uploading the package to test pypi.
+## Design Decisions 
+### Modularity
+This package was designed with modularity in mind. As the diagram in the architecture section shows there are four helper modules that are designed to aid the forecasting modules with data validation, processing, and verification. The two forecasting modules are basically two options for how the capacities are forecasted. These are dynamically chosen for which courses to forecast depending on input data but they can also be manually overridden to use or another. These could also easily be swapped out for another forecasting module should a better option be developed in the future
 
-The following are the python packages are used throughout for different uses:
-* `pytest` used for testing
-* `jsonpickle` used for json formatting
-* `pmdarima` used for statistical module
-* `setuptools` used for uploading package to pypi
+### Output Guarantee
+One of the design decisions was to guarantee a capacity output even with no historical data. Given a valid input (correct schedule object) capacityforecaster will guarantee an output even with no historical data. Of course the more historical data is provided the better the forecasting.
 
 # Development Guide
 ## Prerequisites
@@ -163,11 +170,6 @@ Github actions is used for both continuous integrations (CI) and continuous depl
 
 [CD](https://github.com/seng499-company2/algorithm2/blob/5a363e0c95fd877540ef8d78b5e7cdb6ae2a2157/.github/workflows/continuous_%20deployment.yml) involves building the package and uploading it to test pypi each time a merge(to master) is performed
 
-# Design Decisions 
-## Modularity
-This package was designed with modularity in mind. As the diagram in the architecture section shows there are four helper modules that are designed to aid the forecasting modules with data validation, processing, and verification. The two forecasting modules are basically two options for how the capacities are forecasted. These are dynamically chosen for which courses to forecast depending on input data but they can also be manually overridden to use or another. These could also easily be swapped out for another forecasting module should a better option be developed in the future
 
-## Output Guarantee
-One of the design decisions was to guarantee a capacity output even with no historical data. Given a valid input (correct schedule object) capacityforecaster will guarantee an output even with no historical data. Of course the more historical data is provided the better the forecasting.
 
 
