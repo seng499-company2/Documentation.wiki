@@ -13,7 +13,6 @@ Here is the list of schedule APIs:
 
 
 ## Generate Schedule 
-***
 Generate a schedule using a company's algorithm.
 
 ### Authentication and Permissions
