@@ -105,7 +105,10 @@ To populate the database with pre-configured courses & professor information, op
 ./init_db.sh
 ```
 
-#### (Re)Population the database in production
+The script populates the database and writes to the `data/` directory. The script makes sure the initialization is only one once.
+If run a second time, the script would skip the initialization step.
+
+#### (Re)Populating the database in production
 To do the above in Production, `psql` into the database and run the following commands:
 ```
 DROP SCHEMA public CASCADE;
@@ -116,9 +119,6 @@ GRANT ALL ON SCHEMA public TO public;
 ```
 
 and then ssh into the production server and run through the regular initialization procedure.
-
-The script populates the database and writes to the `data/` directory. The script makes sure the initialization is only one once.
-If run a second time, the script would skip the initialization step.
 
 ### Future Development
 This project was built using the GitFlow workflow model, where development was done in features and branched directly off of `main` for development, then features were put up for PR before being merged into `main`. The current state of the project exists on the `main` branch.
