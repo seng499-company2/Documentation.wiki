@@ -22,6 +22,10 @@ The algorithm is executed by calling <code>coursescheduler.generate_schedule()</
 The algorithm models the problem as a two constraint satisfaction problems (CSP): in the first, professors are assigned to courses; and in the second, timeslots are assigned to courses. Each CSP is solved by first finding a solution satisfying all hard constraints, then optimizing on the result to increase the satisfaction of soft constraints.
 
 The stages above are executed in a thread; if an error or timeout occurs, the thread terminates and returns an error message. These stages are detailed in the next section.
+
+Dataflow Diagram:
+<img width="1001" alt="Screen Shot 2022-07-31 at 12 58 31 PM" src="https://user-images.githubusercontent.com/49790257/182043038-061e39da-40d6-4378-8b44-372e750d3df7.png">
+
   
 ## Execution Stages
 ### Input Validation
