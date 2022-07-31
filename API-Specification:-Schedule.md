@@ -1,6 +1,6 @@
 
 Here are all of the available APIs for the scheduling system. It is broken up by the following topics
-* [[ User APIs |API Specification: User APIs]]
+* [[ User APIs |API Specification: Users]]
 * [Courses APIs](#courses-apis)
 * [Preference APIs](#preference-apis)
 * [Schedule APIs](#schedule-apis)
