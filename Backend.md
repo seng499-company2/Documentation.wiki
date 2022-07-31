@@ -55,7 +55,7 @@ TODO
 After doing a through and careful comparison ([deployment report](https://docs.google.com/document/d/12BIbUfy8PcUx8_SZv8LXNFMAzxrmTzSx_-kDTz-JR2w/edit#heading=h.f27z7y7md78c)) of a few different deployment platforms, we decided to deploy our system on AWS.
 
 #### AWS EC2 Instance (Prod)
-For our production instance, we decided to host it on an AWS EC2 instance. One of the reasons to go with EC2 instead of ECS (which was the logical choice since our app is containerized) was to create a platform independence with our deployment (CD) mechanism (explained below). We created an EC2 instance, and followed the below mentioned steps so that the system can be deployed programatically
+For our production instance, we decided to host it on an AWS EC2 instance. One of the reasons to go with EC2 instead of ECS (which was the logical choice since our app is containerized) was to create a platform independence with our deployment (CD) mechanism (explained below). In addition, for better performance and data persistence we created an external database for the production instance (AWS RDS). For the main app we created an EC2 instance, and followed the below mentioned steps so that the system can be deployed programatically
 
 * Install `docker`
 * Install `docker compose` (new version without the `-`)
@@ -104,6 +104,18 @@ To populate the database with pre-configured courses & professor information, op
 ```
 ./init_db.sh
 ```
+
+#### (Re)Population the database in production
+To do the above in Production, `psql` into the database and run the following commands:
+```
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+
+GRANT ALL ON SCHEMA public TO postgres;
+GRANT ALL ON SCHEMA public TO public;
+```
+
+and then ssh into the production server and run through the regular initialization procedure.
 
 The script populates the database and writes to the `data/` directory. The script makes sure the initialization is only one once.
 If run a second time, the script would skip the initialization step.
