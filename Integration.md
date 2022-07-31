@@ -38,14 +38,18 @@ e.g.
     ],
     "preferredTimes": {
       "fall": {
-        "monday": [ ["8:30", "18:30"], ... ],
-        "tuesday": [...],
+        "monday": [["8:30", "14:30"], ["16:30", "18:30"]],
+        "tuesday": [["8:30", "16:30"]],
         "wednesday": [...],
         "thursday": [...],
-        "friday": [...],
+        "friday": [...]
       },
       "spring": {
-        ...
+        "monday": [],
+        "tuesday": [],
+        "wednesday": [],
+        "thursday": [],
+        "friday": []
       },
       "summer": null
     },
