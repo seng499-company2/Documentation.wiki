@@ -89,7 +89,7 @@ GET /api/users/
 ### Request Form Data
 N/A
 
-### _Example Request_
+### _Example Request Data_
 N/A
 
 ### Response Form Data
@@ -147,7 +147,7 @@ POST /api/users/
 | is_peng | boolean | indicates if user has their PENG | Optional |
 | is_form_submitted | boolean | indicates if user has submitted their preferences | required |
 
-### _Example Request_
+### _Example Request Data_
 ```
 {
     "user": {
@@ -212,7 +212,7 @@ POST /api/users/{professor-username}
 | is_peng | boolean | indicates if user has their PENG | Optional |
 | is_form_submitted | boolean | indicates if user has submitted their preferences | required |
 
-### _Example Request_
+### _Example Request Data_
 ```
 {
     "user": {
@@ -269,7 +269,7 @@ DELETE /api/users/{professor-username}
 ### Request Form Data
 N/A
 
-### _Example Request_
+### _Example Request Data_
 N/A
 
 ### Response Form Data
