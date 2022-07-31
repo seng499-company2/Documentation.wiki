@@ -72,11 +72,6 @@ We use a [Github workflow](https://github.com/seng499-company2/back-end/blob/mai
   * These secrets are saved and fetch from Github secrets - the reason here is twofold, a) this secures our prod instance as our repo is public, b) it creates a nice separation and platform independence - one could just switch the creds of the server and database to wherever they want to deploy the app and run the script. This script doesn't assume that the system is hosted on AWS.
 * Lastly, the script stops and remove all running containers and images (to conserve storage and other resources) and starts the app using `docker compose`
 
-#### CI/CD Pipeline
-We run two Github workflows
-* Django CI - This workflow runs all our tests with the latest version of the app and makes sure we add no breaking changes. This runs on every push (even in dev/feature branches) on a PR
-* AWS CD - This is the workflow that deploys the application to a server (EC2 instance) but the script is platform independent (as explained above). Unlike the above workflow, we only trigger this workflow when we tag a release on Github. This way we can be sure about what version of the code is running in production and we can be super selective and careful about deploying to production - making sure no bugs or breaking changes get in production.
-
 ## Development Onboarding
 
 ### Prerequisites
@@ -179,5 +174,8 @@ will bring up all docker containers, run the tests, and teardown the docker cont
 Lastly, for the full documentation of developer-related help, see the README in the repository.
 
 ### CI/CD
+We run two Github workflows
+* Django CI - This workflow runs all our tests with the latest version of the app and makes sure we add no breaking changes. This runs on every push (even in dev/feature branches) on a PR
+* AWS CD - This is the workflow that deploys the application to a server (EC2 instance) but the script is platform independent (as explained above). Unlike the above workflow, we only trigger this workflow when we tag a release on Github. This way we can be sure about what version of the code is running in production and we can be super selective and careful about deploying to production - making sure no bugs or breaking changes get in production.
 
 ### Style Guide 
