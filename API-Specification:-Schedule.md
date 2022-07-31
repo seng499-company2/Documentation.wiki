@@ -11,7 +11,7 @@ _Please note:_
 2. Due to the nature of this topic, the real data returned produces a long response. Therefore, to make this document more readable some example request and response data have been shorten as indicated by **...** in the example
 
 # Schedule APIs
-Here is the list of schedule APIs:
+This document contains information about the following schedule API(s):
 * [Generate Schedule](#generate-schedule)
 
 
@@ -263,4 +263,9 @@ Code: 200 OK
 Code: 500 Internal Server Error
 ```
 Error: No possible schedule found for the given constraints while assigning professors. 
+```
+
+Code: 500 Internal Server Error
+```
+ERROR WITH ALGORITHMS
 ```
