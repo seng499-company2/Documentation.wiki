@@ -113,12 +113,19 @@ Hard Constraints currently in use:
 
 
 #### Soft Constraints
-The soft constraints are split into 2 classes. One class for CSP 1, and one class for CSP 2.  
+The soft constraints are split into 2 classes. One class for CSP 1, and one class for CSP 2. Each constraint class is used to evaluate a candidate schedule against a subset of the soft constraints, returning a value in the range [0, 1], indicating the degree to which the candidate schedule satisfies the soft constraints.
 
-Soft Constraint for CSP 1:
-- 
+Soft Constraints for CSP 1:
+1. Professors are assigned to courses they prefer.
+2. Professors are assigned to the number of courses per semester they prefer.
 
-Soft Constraint for CSP 2:
+Soft Constraints for CSP 2:
+1. Professors are scheduled to teach in timeslot configurations they prefer (ie 50-minute blocks on Tuesday, Wednesday, and Friday, 80-minute blocks on Monday and Thursday, or a 170-minute block on one day of the week).
+2. Professors are scheduled to teach during hours they prefer.
+
+In each CSP, the first soft constraint listed is given a greater weight than the second. This weighting is currently hard-coded in the return statement of the `satisfaction_score` function of each soft constraint class. 
+
+
 
 ***
 
