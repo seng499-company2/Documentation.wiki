@@ -25,12 +25,12 @@ The technical documentation for the project can be found in the following wiki p
 
 [[Algorithm 2|Algorithm 2]]
 
-[[API Specification: Users |API Specification: Users]]
-
 [[API Specification: Courses |API Specification: Courses]]
 
 [[API Specification: Preferences |API Specification: Preferences]]
 
 [[API Specification: Schedule |API Specification: Schedule]]
+
+[[API Specification: Users |API Specification: Users]]
 
 [[Integration|Integration]]
