@@ -62,7 +62,7 @@ For our production instance, we decided to host it on an AWS EC2 instance. One o
 * Edit the sshd config on the instance to allow ssh connections
 * Set up a Github deploy key (for our repo) on the instance with only read access to pull the latest changes from master.
 
-##### Github CD workflow
+#### Github CD workflow
 
 We use a [Github workflow](https://github.com/seng499-company2/back-end/blob/main/.github/workflows/aws-CD.yml) to deploy the app to the EC2 instance. The workflow uses this [Github Action](https://github.com/marketplace/actions/ssh-remote-commands) to set up and run commands remotely over ssh. Largely, the Github action runs a script to do the following on the EC2 instance:
 
