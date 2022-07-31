@@ -24,20 +24,20 @@ N/A
 ### URL
 GET /schedule/{year}/{semester}/{company-id}*
 
-**Ex.** GET /schedule/2022/FALL/1
-
-*Please note that year and semester are not taken into consideration, just year.
+_*Please note:_ that year and semester are not taken into consideration, just company id.
 
 ### Request Form Data
-n/a
+N/A
 
 ### _Example Request_
-n/a
+N/A
 
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| schedule | schedule | schedule for a given year broken up by semester |
+| fall | schedule | schedule for the fall semester |
+| spring | schedule | schedule for the spring semester |
+| summer | schedule | schedule for the summer semester |
 
 ### _Example Response_
 **Success**
@@ -260,6 +260,7 @@ Code: 200 OK
 
 **Error**
 
-Code
+Code: 500 Internal Server Error
 ```
+Error: No possible schedule found for the given constraints while assigning professors. 
 ```
