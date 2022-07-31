@@ -148,7 +148,7 @@ int logging_level = logging.Error
 int logging_level = logging.Critical
 ```
 ```python
-default = logging.Info #automatic mode
+default = logging.Info #fairly verbose output
 ```
 
 * `cutoff_year` is an int which tells the forecaster to only use historical data up to that year (eg 2018)
