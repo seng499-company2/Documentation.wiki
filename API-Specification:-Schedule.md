@@ -5,7 +5,10 @@ Here are all of the available APIs for the scheduling system. It is broken up by
 * [[ Preferences APIs |API Specification: Preferences]]
 * [Schedule APIs](#schedule-apis)
 
-Please note that due to the nature of this topic, the real data returned produces a long response, therefore some example request and response data have been shorten as indicating by a **...** to make this document more readable.
+_Please note:_
+
+1. For cases where you see non-primitive data types in the form data, please refer to our [database documentation](https://github.com/seng499-company2/Documentation/wiki/Backend#database-schemas) for detailed information.
+2. Due to the nature of this topic, the real data returned produces a long response. Therefore, to make this document more readable some example request and response data have been shorten as indicated by **...** in the example
 
 # Schedule APIs
 Here is the list of schedule APIs:
