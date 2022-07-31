@@ -35,7 +35,8 @@ POST api/login/
 | token | string | JWT token needed to authenticate further requests | 
 
 ### _Example Responses_
-Success
+**Success**
+
 Code: 200 OK
 ```
 {
@@ -43,12 +44,14 @@ Code: 200 OK
 }
 ```
 
-Error
+**Error**
+
 Code:
 ```
 ```
 
-Error
+**Error**
+
 Code: 
 ```
 ```
@@ -77,7 +80,7 @@ n/a
 | list of users | AppUser | User information |
 
 ### _Example Response_
-Success
+**Success**
 Code: 200 OK
 ```
 [
@@ -108,7 +111,7 @@ Code: 200 OK
 ]
 ```
 
-Error
+**Error**
 Code
 ```
 ```
@@ -152,7 +155,8 @@ POST /api/users/
 | list of users | AppUser | User information |
 
 ### _Example Response_
-Success
+**Success**
+
 Code: 201 Created
 ```
 {
@@ -169,7 +173,8 @@ Code: 201 Created
 }
 ```
 
-Error
+**Error**
+
 Code
 ```
 ```
@@ -213,7 +218,8 @@ POST /api/users/{professor-username}
 | list of users | AppUser | User information |
 
 ### _Example Response_
-Success
+**Success**
+
 Code: 200 OK
 ```
 {
@@ -230,7 +236,8 @@ Code: 200 OK
 }
 ```
 
-Error
+**Error
+
 Code
 ```
 ```
@@ -257,19 +264,149 @@ N/A
 N/A
 
 ### _Example Response_
-Success
+**Success**
+
 Code: 204 No Content
 ```
 ```
 
-Error
+**Error**
+
 Code
 ```
 ```
 
 
-
 # Courses APIs
+
+## Get All Courses
+***
+Get all courses and their information.
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+GET /api/courses/
+
+### Request Form Data
+n/a
+
+### _Example Request_
+```
+n/a
+```
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| list of users | AppUser | User information |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+[
+    {
+        "course_code": "CSC111",
+        "course_title": "Fundamentals of Programming with Engineering Applications",
+        "pengRequired": {
+            "fall": true,
+            "spring": true,
+            "summer": false
+        },
+        "yearRequired": 1,
+        "fall_sections": [
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            },
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            }
+        ],
+        "spring_sections": [
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            },
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            }
+        ],
+        "summer_sections": []
+    },
+    {
+        "course_code": "CSC225",
+        "course_title": "Algorithms and Data Structures I",
+        "pengRequired": {
+            "fall": false,
+            "spring": false,
+            "summer": false
+        },
+        "yearRequired": 2,
+        "fall_sections": [
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            },
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            }
+        ],
+        "spring_sections": [
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            },
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            }
+        ],
+        "summer_sections": [
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            },
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            }
+        ]
+    }
+]
+```
+
+**Error**
+
+Code
+```
+```
 
 # Preference APIs
 
