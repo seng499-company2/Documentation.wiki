@@ -19,23 +19,41 @@ The algorithm is executed by calling <code>coursescheduler.generate_schedule()</
 7. Convert internal data structures to output conforming to API specification
 8. On success, return generated schedule; otherwise return descriptive error message.
 
-These stages are executed in a thread; if an error or timeout occurs, the thread terminates and returns an error message. These stages are detailed in the next section.
+The algorithm models the problem as a two constraint satisfaction problems (CSP): in the first, professors are assigned to courses; and in the second, timeslots are assigned to courses. Each CSP is solved by first finding a solution satisfying all hard constraints, then optimizing on the result to increase the satisfaction of soft constraints.
+
+The stages above are executed in a thread; if an error or timeout occurs, the thread terminates and returns an error message. These stages are detailed in the next section.
   
 ## Execution Stages
 ### Input Validation
-. . . 
+This stage checks if the input conforms to the API specification. If the input does not conform, an exception is thrown with a descriptive error message. This prevents the algorithm from executing on erroneous input, which makes it easy to tell if errors are caused by incorrect input formatting, or by the algorithm itself.<br>
+
+Further documentation can be found in the code: [models.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/models.py)
 
 ### Conversion to Internal Data Structures
-. . . 
+This stage converts the inputs into data structures optimized for use by the algorithm. This improves the efficiency and readability of the algorithm, and helps decouple the algorithm from changes made to the API specification.<br>
+
+Further documentation can be found in the code: [datamodels.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/datamodels.py)
 
 ### CSP 1: Assignment of Professors to Courses 
-. . . 
+This stage assigns professors to all course sections in the input. It is solved in two steps:
+1. Backtracking search to find a solution satisfying all hard constraints.
+2. Local search on the result of the backtracking search, to optimize for soft constraints.
+
+The backtracking search uses the minimum-remaining-values heuristic for variable-selection, which greatly increases its efficiency. When professors are considered for assignment to a course, they are considered in descending order of their preference to teach that course; this results in a more optimal result from the backtracking search, even before the local search is performed. And for each course, the set of possible professors is limited to only those qualified, thereby reducing the size of the search space.
+
+Further documentation can be found in the code: [csp.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/csp.py), [constraints.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/constraints.py)
 
 ### CSP 2: Assignment of Timeslots to Courses
-. . . 
+This stage assigns timeslots to all course sections in the input, where all assignments must be valid given the result of CSP 1. It is solved in two steps:
+1. Backtracking search to find a solution satisfying all hard constraints.
+2. Local search on the result of the backtracking search, to optimize for soft constraints. 
+
+The minimum-remaining-values heuristic is again used for the backtracking search. When timeslots are considered for assignment to a course, Monday-Thursday and Tuesday-Wednesday-Friday configurations are always considered before 3-hour configurations, and are also considered in alternation; this encourages an even distribution of timeslots across all days of the week, and avoids assigning 3-hour timeslots when possible, thereby partially satisfying the soft constraints before the local search is performed.
+
+Further documentation can be found in the code: [csp.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/csp.py), [constraints.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/constraints.py)
 
 ### Conversion from Internal Data Structures
-. . . 
+This stage converts the internal data structures storing the generated schedule into an output conforming to the API specification.
 
 ## Directory Structure
 ```
