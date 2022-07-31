@@ -55,6 +55,8 @@ Further documentation can be found in the code: [csp.py](https://github.com/seng
 ### Conversion from Internal Data Structures
 This stage converts the internal data structures storing the generated schedule into an output conforming to the API specification.
 
+Further documentation can be found in the code: [datamodels.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/datamodels.py)
+
 ## Directory Structure
 ```
 /
@@ -82,20 +84,23 @@ setup.py                   #Used for building package for pypi
 ```
 ## Design Decisions 
 ### Constraint Satisfaction Programming
-. . . 
+Constraint satisfaction programming was selected from a variety of candidate approaches due to its flexibility and ease of implementation: CSP code is very modular, and can me modified easily to include many constraints and search algorithms. The backtracking search with variable- and value-selection heuristics was chosen to solve for hard constraints since it was the simplest approach likely to meet our performance expectations. The local search was chosen for soft constraints since it was relatively straightforward to implement and produced good results. The majority of the execution time is currently spent on the local search; future work could involve improving its efficiency.
 
 ### Problem Decomposition
-. . . 
+The scheduling problem is decomposed into two CSPs to improve performance, since this decomposition greatly reduces the size of the search space for the backtracking search. Local search is used to optimize for soft constraints, since backtracking search does not easily accommodate soft constraints. 
+
+### Backtracking Search Optimizations
+Both backtracking searches use the minimum-remaining-values heuristic for variable selection since this heuristic provided a greater speedup than the degree heuristic for variable selection, which was also implemented. Forward-checking (where the search space is dynamically reduced as the search progresses) was implemented but ultimately not used, since the additional overhead outweighed the benefits when tested on representative inputs, resulting in a slightly slower execution time.
 
 # Development
 ## Prerequisites, Setup, and Tests
-. . . 
+Setup instructions for development and testing can be found in the [README](https://github.com/seng499-company2/algorithm1/blob/main/README.md).
 
 ## Debugging and Quick Testing
-. . . 
+To debug and test without having to rebuild the package, run [local_dev.py](https://github.com/seng499-company2/algorithm1/blob/main/src/local_dev.py). This executes <code>generate_schedule()</code> using the mock inputs in the [temp_json_input](https://github.com/seng499-company2/algorithm1/tree/main/src/coursescheduler/temp_json_input) directory.
 
 ## CI
-. . . 
+Github actions is used for continuous integration (CI). The configuration yaml file can be found in the [.github/workflows](https://github.com/seng499-company2/algorithm1/tree/main/.github/workflows) directory.
 
 ## Deployment
 . . . 
