@@ -9,13 +9,12 @@ Please note that due to the nature of this topic the real data return produces a
 
 # Preference APIs
 This document contains information about the following preference API(s):
-* [Get Preference](#get-preference--admin)
-* [Create Course](#create-course)
-* [Get Course](#get-course)
-* [Update Course](#update-course)
-* [Delete Course](#delete-course)
+* [Get Preferences as Admin](#get-preferences-as-admin)
+* [Update Preferences as Admin](#get-preferences-as-admin)
+* [Get Preferences as Prof](#get-preferences-as-prof)
+* [Update Preferences as Prof](#get-preferences-as-prof)
 
-## Get Preference - Admin
+## Get Preferences as Admin
 ***
 As an admin, get the preferences for a professor and full list of course codes.
 
@@ -210,7 +209,7 @@ Code
 ```
 ```
 
-## Update Preferences
+## Update Preferences as Admin
 ***
 As an admin, update the preferences for a professor.
 
@@ -427,7 +426,7 @@ Code
 ```
 ```
 
-## Get Preferences
+## Get Preferences as Prof
 ***
 Get the preferences for the logged in professor.
 
@@ -622,7 +621,7 @@ Code
 ```
 ```
 
-## Update Preferences
+## Update Preferences as Prof
 ***
 Update the preferences for the logged in user.
 
