@@ -152,7 +152,7 @@ POST /api/users/
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| list of users | AppUser | User information |
+| user | AppUser | User information |
 
 ### _Example Response_
 **Success**
@@ -215,7 +215,7 @@ POST /api/users/{professor-username}
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| list of users | AppUser | User information |
+| user | AppUser | User information |
 
 ### _Example Response_
 **Success**
@@ -236,7 +236,7 @@ Code: 200 OK
 }
 ```
 
-**Error
+**Error**
 
 Code
 ```
@@ -300,7 +300,7 @@ n/a
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| list of users | AppUser | User information |
+| list of courses | course | Course information |
 
 ### _Example Response_
 **Success**
@@ -400,6 +400,267 @@ Code: 200 OK
         ]
     }
 ]
+```
+
+**Error**
+
+Code
+```
+```
+
+## Create Course
+***
+Create a new course with given information.
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+POST /api/courses/
+
+### Request Form Data
+| Parameter   | Type | Description | Requirement Type |
+| ----------- | ---- | ----------- | ---------------- |
+| course | course | course information | required | 
+
+### _Example Request_
+```
+{
+        "course_code": "SENG599",
+        "course_title": "This test course does not exist",
+        "pengRequired": {
+            "fall": true,
+            "spring": true,
+            "summer": false
+        },
+        "yearRequired": 3,
+        "fall_sections": [
+            {
+                "professor": {"id": 0, "name": "Boss Hog"},
+                "capacity": 251,
+                "maxCapacity": 300, 
+                "timeSlots": []
+
+            }
+        ],
+        "spring_sections": [],
+        "summer_sections": []
+}
+```
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| course | course | Course information |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+{
+    "course_code": "SENG599",
+    "course_title": "This test course does not exist",
+    "pengRequired": {
+        "fall": true,
+        "spring": true,
+        "summer": false
+    },
+    "yearRequired": 3
+}
+```
+
+**Error**
+
+Code
+```
+```
+
+## Get Course
+***
+Get a course's information that is being offered along with the professors who are willing to teach it. 
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+POST /api/courses/{course_code}
+
+### Request Form Data
+N/A
+
+### _Example Request_
+```
+```
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| course | course | Course information |
+| willingProfessors | User | Professor willing to teach |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+{
+    "Course": {
+        "course_code": "SENG499",
+        "course_title": "Design Project II",
+        "pengRequired": {
+            "fall": false,
+            "spring": false,
+            "summer": false
+        },
+        "yearRequired": 4,
+        "fall_sections": [],
+        "spring_sections": [],
+        "summer_sections": [
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            },
+            {
+                "professor": null,
+                "capacity": 0,
+                "maxCapacity": 250,
+                "timeSlots": []
+            }
+        ]
+    },
+    "willingProfessors": {
+        "12": {
+            "username": "ljackson",
+            "name": "LillAnne Jackson",
+            "willingness": 2
+        },
+        "5": {
+            "username": "ddamian",
+            "name": "Daniela Damian",
+            "willingness": 3
+        }
+    }
+}
+```
+
+**Error**
+
+Code
+```
+```
+
+## Update Course
+***
+Update a course's information.
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+POST /api/courses/{course_code}
+
+### Request Form Data
+| Parameter   | Type | Description | Requirement Type |
+| ----------- | ---- | ----------- | ---------------- |
+| course | course | course information | required | 
+
+### _Example Request_
+```
+{
+    "course_code": "SENG599",
+    "course_title": "This test course does not exist, but has been updated",
+    "pengRequired": {
+        "fall": true,
+        "spring": true,
+        "summer": false
+    },
+    "yearRequired": 3,
+    "fall_sections": [
+        {
+            "professor": {"id": 0, "name": "Boss Hog"},
+            "capacity": 251,
+            "maxCapacity": 300, 
+            "timeSlots": []
+
+        }
+    ],
+    "spring_sections": [],
+    "summer_sections": []
+}
+```
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| course | course | Course information |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+{
+    "course_code": "SENG499",
+    "course_title": "Design Project II",
+    "pengRequired": {
+        "fall": false,
+        "spring": false,
+        "summer": false
+    },
+    "yearRequired": 4,
+    "fall_sections": [],
+    "spring_sections": [],
+    "summer_sections": [
+        {
+            "professor": null,
+            "capacity": 0,
+            "maxCapacity": 250,
+            "timeSlots": []
+        },
+        {
+            "professor": null,
+            "capacity": 0,
+            "maxCapacity": 250,
+            "timeSlots": []
+        }
+    ]
+}
+```
+
+**Error**
+
+Code
+```
+```
+
+## Delete Course
+***
+Delete a course
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+DELETE /api/courses/{course_code}
+
+### Request Form Data
+N/A
+
+### _Example Request_
+```
+```
+
+### Response Form Data
+N/A
+
+### _Example Response_
+**Success**
+
+Code: 204 No Content
+```
 ```
 
 **Error**
