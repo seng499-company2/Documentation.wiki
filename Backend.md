@@ -119,9 +119,9 @@ docker-compose exec web python manage.py migrate
 This will take all the migrations that haven't been applied and runs them against your db.
 
 #### Django Admin Page
-Django created a useful admin interface where you can manage the data in the application. It can be reached by the admin endpoint `(/admin/)` which allows you view your data and modify it as needed.
+Django created a useful admin interface where you can manage the data in the application. It can be reached by the admin endpoint `http://<running_application>/admin/`, which allows you view your data and modify it as needed.
 
-To access this interface create an admin user in the database. This can be done with the command:
+To access this interface, create an admin user in the database. This can be done with the command:
 ```
 docker-compose exec web python manage.py createsuperuser --email admin@example.com --username admin
 ```
