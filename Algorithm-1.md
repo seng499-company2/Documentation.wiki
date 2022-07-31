@@ -6,6 +6,29 @@ Algorithm 1 assigns professor and timeslots to courses for one scheduling year, 
 - <code>flake8</code> for linting
 - <code>black</code> for code formatting
 
+## Architecture
+The algorithm uses constraint satisfaction programming to generate the schedule. In constraint satisfaction programming, a problem is modelled as a constraint satisfaction problem (CSP), then solved using a search algorithm. A CSP consists of the following elements:
+- A set of variables
+- A set of possible values (domain) for each variable
+- A set of constraints on how values can be assigned to variables
+
+There are two types of constraints: hard constraints (which *must* be satisfied) and soft constraints (which *ought* to be satisfied). Each constraint can apply to one or more variables of the CSP. A search is performed to find an assignment of values to variables that satisfies all hard constraints, and maximizes the satisfaction of the soft constraints.
+
+The architecture of this algorithm is based on a simple CSP architecture given in [Classic Computer Science Problems in Python](https://freecontent.manning.com/constraint-satisfaction-problems-in-python/), by David Kopec. An overview of its classes and their interactions is given below:
+
+| Class | Description |
+| --- | --- |
+| `CSP` |  Stores the variables, domains, and constraints defining a CSP.<br> Implements and executes search algorithms to solve the CSP. |
+| `Constraint` | Base class for hard constraints.<br> Stores references to the variables to which a constraint applies. <br> Subclasses must implement the `satisfied()` function, which returns a boolean indicating whether the constraint is satisfied. |
+| `SoftConstraint` | Base class for soft constraints.<br> Stores references to the variables to which a constraint applies. <br> Subclasses must implement the `satisfaction_score()` function, which returns a float in the range [0, 1], indicating the degree to which the constraint is satisfied. |
+
+A CSP can then be defined and solved as follows:
+1. Implement and instantiate the constraints, passing to each the set of variables to which the constraint applies.
+2. Instantiate the CSP, passing it the variables, domains, and constraints.
+3. Execute one or more search algorithms of the CSP class to produce a solution.
+
+Further documentation can be found in the code: [csp.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/csp.py)
+
 ## Schedule Generation
 The algorithm is executed by calling <code>coursescheduler.generate_schedule()</code> with valid inputs as defined in the API specification. This triggers the following execution stages:<br>
 
@@ -19,7 +42,7 @@ The algorithm is executed by calling <code>coursescheduler.generate_schedule()</
 7. Convert internal data structures to output conforming to API specification
 8. On success, return generated schedule; otherwise return descriptive error message.
 
-The algorithm models the problem as a two constraint satisfaction problems (CSP): in the first, professors are assigned to courses; and in the second, timeslots are assigned to courses. Each CSP is solved by first finding a solution satisfying all hard constraints, then optimizing on the result to increase the satisfaction of soft constraints.
+The algorithm decomposes the problem into two CSPs: in the first, professors are assigned to courses; and in the second, timeslots are assigned to courses. Each CSP is solved by first finding a solution satisfying all hard constraints, then optimizing on the result to increase the satisfaction of soft constraints.
 
 The stages above are executed in a thread; if an error or timeout occurs, the thread terminates and returns an error message. These stages are detailed in the next section.
 
