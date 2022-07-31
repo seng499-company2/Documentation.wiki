@@ -1,14 +1,10 @@
-TODO: Add error response
-
-TODO: Figure out what to do for request for data
-
 Here are all of the available APIs for the scheduling system. It is broken up by the following topics
 * [Users APIs](#user-apis)
 * [[ Courses APIs  |API Specification: Courses ]]
 * [[ Preferences APIs |API Specification: Preferences]]
 * [[ Schedule APIs |API Specification: Schedule]]
 
-Please note that due to the nature of this topic the real data return produces quite a long response, therefore some example requests and response data have been shorten as indicating by **...** to make this document more readable.
+Please note that due to the nature of this topic, the real data returned produces a long response, therefore some example request and response data have been shorten as indicating by a **...** to make this document more readable.
 
 # User APIs
 This document contains information about the following user API(s):
@@ -19,12 +15,7 @@ This document contains information about the following user API(s):
 * [Delete Professor](#delete-professor)
 
 ## Login
-Authenticates the user’s credentials against the database, and returns a Sliding JWT token (valid for 24H). Subsequent requests require this token in the header, see [authorization](#authorization) for example. The token also has the following user information encoded:
-* is_superuser
-* username
-* email
-* first_name
-* last_name
+Authenticates the user’s credentials against the database, and returns a Sliding JWT token (valid for 24H). Subsequent requests require this token in the header, see [authorization and permissions](#authorization-and-permissions) for more information. 
 
 ### Authentication and Permissions
 N/A
@@ -289,8 +280,17 @@ Code
 ```
 ```
 
-## Authorization
+## Authorization and Permissions
 For requests that require authorization, the header must contain the following:
 ```
 Authorization: Bearer <JWT Token>
 ```
+where the token will authenticate the user before responding to the request. 
+
+The token also has the following user information encoded:
+* is_superuser
+* username
+* email
+* first_name
+* last_name
+which is used to determine what user is making the request and if they are an admin or not with the `is_superuser` field.
