@@ -105,7 +105,7 @@ To populate the database with pre-configured courses & professor information, op
 ```
 
 The script populates the database and writes to the `data/` directory. The script makes sure the initialization is only one once.
-If run a second time, the script would skip the initialization step.
+If run a second time, the script would skip the initialization step. **Note**: The database is populated via a custom Python script, `initialize.py`, and the CSV files found in `\db_initialization`. The values of entries in the CSV files can be safely edited as per the column headers configured - for further changes, please familiarize with the parser script (changes are at your own risk).
 
 #### (Re)Populating the database in production
 To do the above in Production, `psql` into the database and run the following commands:
