@@ -51,8 +51,26 @@ TODO
 
 
 ### Deployment
+
+After doing a through and careful comparison ([deployment report](https://docs.google.com/document/d/12BIbUfy8PcUx8_SZv8LXNFMAzxrmTzSx_-kDTz-JR2w/edit#heading=h.f27z7y7md78c)) of a few different deployment platforms, we decided to deploy our system on AWS.
+
 #### AWS EC2 Instance (Prod)
-...
+For our production instance, we decided to host it on an AWS EC2 instance. We created an EC2 instance, and followed the below mentioned steps so that the system can be deployed programatically
+
+* Install `docker`
+* Install `docker compose` (new version without the `-`)
+* Edit the sshd config on the instance to allow ssh connections
+* Set up a Github deploy key (for our repo) on the instance with only read access to pull the latest changes from master.
+
+##### Github CD workflow
+
+We use a [Github workflow](https://github.com/seng499-company2/back-end/blob/main/.github/workflows/aws-CD.yml) to deploy the app to the EC2 instance. The workflow uses this [Github Action](https://github.com/marketplace/actions/ssh-remote-commands) to set up and run commands remotely over ssh. Largely, the Github action runs a script to do the following on the EC2 instance:
+
+* `cd` into `$HOME` and remove the current clone of our repo (if it exists)
+* Using the deploy key set up, re-clone the repo to get the latest version of our repo
+* Create the `.env.prod` file - this file is created on the fly to avoid hardcoding (and committing) secrets (AWS and database creds) in our repo
+  * These secrets are saved and fetch from Github secrets - the reason here is twofold, a) this secures our prod instance as our repo is public, b) it creates a nice separation and platform independence - one could just switch the creds of the server and database to wherever they want to deploy the app and run the script. This script doesn't assume that the system is hosted on AWS.
+* Lastly, the script stops and remove all running containers and images (to conserve storage and other resources) and starts the app using `docker compose`
 
 #### CI/CD Pipeline
 ...
