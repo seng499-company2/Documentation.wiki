@@ -1,4 +1,11 @@
 # Backend to Frontend
+Integration is achieved with a RESTful API, which is interacted with through HTTP requests from the Frontend system.
+
+Here are all of the available APIs for the scheduling system. It is broken up by the following topics:
+* [[ User APIs |API Specification: Users]]
+* [Courses APIs](#courses-apis)
+* [[ Preferences APIs |API Specification: Preferences]]
+* [[ Schedule APIs |API Specification: Schedule]]
 
 # Backend to Algorithm 1
 This sections assumes that the coursescheduler python package has already been installed. If not yet installed, view the [Algorithm 1 wiki page](https://github.com/seng499-company2/Documentation/wiki/Algorithm-1) under the "Preqrequisites, Setup, and Tests" subsection.
