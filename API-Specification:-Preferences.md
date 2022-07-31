@@ -9,13 +9,13 @@ Please note that due to the nature of this topic the real data return produces a
 
 # Preference APIs
 This document contains information about the following preference API(s):
-* [Get Preference](#get-preference-(admin))
+* [Get Preference](#get-preference--admin)
 * [Create Course](#create-course)
 * [Get Course](#get-course)
 * [Update Course](#update-course)
 * [Delete Course](#delete-course)
 
-## Get Preference (Admin)
+## Get Preference - Admin
 ***
 As an admin, get the preferences for a professor and full list of course codes.
 
