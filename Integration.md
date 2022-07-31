@@ -9,7 +9,7 @@ capacityforecaster has a single API function call:
 ```python
 forecast(course_enrolment, program_enrolment, schedule, force_flag, logging_level, cutoff_year)
 ```
-### Forecaster Function Inputs
+### Inputs
 * `course_enrolment` is a python list of dictionaries each for a historical course offering
 
 e.g. 
@@ -99,6 +99,18 @@ default = logging.Info #automatic mode
 ```python
 default = None #no cutoff
 ```
+### Errors
+
+Exception: `Value Error` = Invalid input, either: 
+* incorrect input object structure,
+* fields missing in input object or
+* incorrect type for a field.
+
+Exception: `Algorithm 2 failed to produce an output: <Status>` where `<Status>` can be one of:
+* `MISSING_ASSIGMENT` = capacity not assigned for a course
+* `BOUNDS_ERROR`      = total seats greater than max or seats lower than min
+* `MALFORMED_OUTPUT`  = number of courses in output doesn't match input
+* `MISSING_CLASS`     = course missing from output
 
 ## Example Script
 In this example we are going forecast a schedule using pre-created inputs loaded from json files which can be found in the [data](add data dir link here) directory in the Algorithm 2 repo. It then reads the capacities from the schedule object and exports them to a csv file. This script assumes the package has already been installed via pip and it assumes the 3 input json files are in the same directory as this script.
