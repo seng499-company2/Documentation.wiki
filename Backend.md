@@ -190,4 +190,4 @@ We run two GitHub workflows:
 * **AWS CD** - This is the workflow that deploys the application to a server (EC2 instance) but the script is platform independent (as explained above). Unlike the above workflow, we only trigger this workflow when we tag a release on GitHub. This way we can be sure about what version of the code is running in production and we can be super selective and careful about deploying to production - making sure no bugs or breaking changes get in production.
 
 ### Style Guide 
-Best documentation practices in Python.
+We would recommend following [PEP 8](https://peps.python.org/pep-0008/) style guide for Python best practices, however it is not enforced in this project. 
