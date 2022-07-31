@@ -15,7 +15,6 @@ This document contains information about the following preference API(s):
 * [Update Preferences as Prof](#get-preferences-as-prof)
 
 ## Get Preferences as Admin
-***
 As an admin, get the preferences for a professor and full list of course codes.
 
 ### Authentication and Permissions
@@ -210,7 +209,6 @@ Code
 ```
 
 ## Update Preferences as Admin
-***
 As an admin, update the preferences for a professor.
 
 ### Authentication and Permissions
@@ -427,7 +425,6 @@ Code
 ```
 
 ## Get Preferences as Prof
-***
 Get the preferences for the logged in professor.
 
 ### Authentication and Permissions
@@ -622,7 +619,6 @@ Code
 ```
 
 ## Update Preferences as Prof
-***
 Update the preferences for the logged in user.
 
 ### Authentication and Permissions
