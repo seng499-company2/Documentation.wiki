@@ -107,7 +107,7 @@ Github actions is used for continuous integration (CI). The configuration yaml f
 
 ## Outputs
 ### Good Inputs
-If the algorithm is passed an input following the algorithm specification document, found here: Algorithm Specification[https://docs.google.com/document/d/163L7pv6w5Z38rUrl2EwRJq-A9ZLllCIO9uYbUkdxi2s/edit?usp=sharing]. The algorithm will output a valid schedule for the following calendar year (fall, spring, summer).
+If the algorithm is passed an input following the algorithm specification document, found here: [Algorithm Specification](https://docs.google.com/document/d/163L7pv6w5Z38rUrl2EwRJq-A9ZLllCIO9uYbUkdxi2s/edit?usp=sharing). The algorithm will output a valid schedule for the following calendar year (fall, spring, summer).
 
 ### Overconstrained Input
 If the algorithm is passed over constrained inputs, it will return an error. Each error will display a general message of the possible error. In the case of over-constraints, the algorithm is unable to place a professor to a course where they are qualified and available. The error will be displayed as shown below.
