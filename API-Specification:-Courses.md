@@ -16,7 +16,6 @@ This document contains information about the following course API(s):
 * [Delete Course](#delete-course)
 
 ## Get All Courses
-***
 Get all courses and their information.
 
 ### Authentication and Permissions
@@ -145,7 +144,6 @@ Code
 ```
 
 ## Create Course
-***
 Create a new course with given information.
 
 ### Authentication and Permissions
@@ -213,7 +211,6 @@ Code
 ```
 
 ## Get Course
-***
 Get a course's information that is being offered along with the professors who are willing to teach it. 
 
 ### Authentication and Permissions
@@ -289,7 +286,6 @@ Code
 ```
 
 ## Update Course
-***
 Update a course's information.
 
 ### Authentication and Permissions
@@ -373,7 +369,6 @@ Code
 ```
 
 ## Delete Course
-***
 Delete a course
 
 ### Authentication and Permissions
