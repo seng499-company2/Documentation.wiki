@@ -125,7 +125,7 @@ Soft Constraints for CSP 2:
 
 In each CSP, the first soft constraint listed is given a greater weight than the second. This weighting is currently hard-coded in the return statement of the `satisfaction_score()` function of each soft constraint class. 
 
-
+Further documentation can be found in the code: [constraints.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/constraints.py)
 
 ***
 
