@@ -39,7 +39,7 @@ Success
 Code: 200 OK
 ```
 {
-"token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoic2xpZGluZyIsImV4cCI6MTY1OTMzMTMxNSwiaWF0IjoxNjU5MjQ0OTE1LCJqdGkiOiJlMWI1MjdjNmM0MDM0Yjk1YTdhNjg2OGM0Y2Q0NTI5YSIsInJlZnJlc2hfZXhwIjoxNjU5MzMxMzE1LCJ1c2VyX2lkIjo2MywiaXNfc3VwZXJ1c2VyIjp0cnVlLCJ1c2VybmFtZSI6ImFkbWluIiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsImZpcnN0X25hbWUiOiJBZG1pbiIsImxhc3RfbmFtZSI6IkFkZGVkIn0.ZgK4NHMLXTbMkNynikqlU1VkFodXBqkGGZELERUOYPo"
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoic2xpZGluZyIsImV4cCI6MTY1OTMzOTA1OSwiaWF0IjoxNjU5MjUyNjU5LCJqdGkiOiJjYTg1YTI1OWZkNTI0NjFkOGNjOWI4ZDljODY1NzcwNyIsInJlZnJlc2hfZXhwIjoxNjU5MzM5MDU5LCJ1c2VyX2lkIjo2MywiaXNfc3VwZXJ1c2VyIjp0cnVlLCJ1c2VybmFtZSI6ImFkbWluIiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsImZpcnN0X25hbWUiOiJBZG1pbiIsImxhc3RfbmFtZSI6IkFkZGVkIn0.lAEFrL_64mJORHJi7UrF0O3WKDpqoFR42e3gtKPcc2o"
 }
 ```
 
@@ -173,6 +173,100 @@ Error
 Code
 ```
 ```
+
+## Update Professor
+***
+Update a professor's information. 
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+POST /api/users/{professor-username}
+
+### Request Form Data
+| Parameter   | Type | Description | Requirement Type |
+| ----------- | ---- | ----------- | ---------------- |
+| username | string | netlink id | required | 
+| password | string | netlink account password | required |
+
+### _Example Request_
+```
+{
+    "user": {
+        "username": "seng_prof",
+        "password": "snek",
+        "first_name": "sengg",
+        "last_name": "update",
+        "email": "update_email@test.ca",
+        "is_superuser": false
+    },
+    "prof_type": "TP",
+    "is_peng": false,
+    "is_form_submitted": false
+}
+```
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| list of users | AppUser | User information |
+
+### _Example Response_
+Success
+Code: 200 OK
+```
+{
+    "user": {
+        "username": "seng_prof",
+        "first_name": "sengg",
+        "last_name": "update",
+        "email": "update_email@test.ca",
+        "is_superuser": false
+    },
+    "prof_type": "TP",
+    "is_peng": false,
+    "is_form_submitted": false
+}
+```
+
+Error
+Code
+```
+```
+
+
+## Delete Professor
+***
+Delete professor from the system.
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+DELETE /api/users/{professor-username}
+
+### Request Form Data
+N/A
+
+### _Example Request_
+```
+```
+
+### Response Form Data
+N/A
+
+### _Example Response_
+Success
+Code: 204 No Content
+```
+```
+
+Error
+Code
+```
+```
+
 
 
 # Courses APIs
