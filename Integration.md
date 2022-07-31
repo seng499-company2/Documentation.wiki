@@ -121,7 +121,7 @@ e.g.
         {
           "professor": {
             "id": "100",
-            "name": "Jane Doe"
+            "name": "John Doe"
           },
           "maxCapacity": null,
           "capacity": 140,
@@ -152,6 +152,12 @@ e.g.
   ]
 }
 ```
+
+Note that:
+- Professors may be either null, or a dictionary specifying a professor. If a professor is specified, it will not be modified by the algorithm.
+- Timeslots must be either an empty list, or a list containing one time range. If a time range is specified, it will not be modified by the algorithm.
+
+If a schedule is generated successfully, the algorithm will return an object having the same structure as `schedule`, but with all fields specified (ie where every course section has been assigned a professor and timeslots). Also note that `maxCapacity` and `capacity` are not used by algorithm 1; they are outputs of algorithm 2, and are included only so they can be returned with the final output.
 
 If `jsonDebug` is set to `True`, then `professors` and `schedule` are ignored, and the mock inputs in the [temp_json_input](https://github.com/seng499-company2/algorithm1/tree/main/src/coursescheduler/temp_json_input) directory of the algorithm 1 repo are used.
 
