@@ -7,10 +7,11 @@ Here are all of the available APIs for the scheduling system. It is broken up by
 
 Please note that due to the nature of this topic the real data return produces a long response, therefore some example requests and response data have been shorten as indicating by **...** to make this document more readable.
 
+# Schedule APIs
 Here is the list of schedule APIs:
 * [Generate Schedule](#generate-schedule)
 
-# Schedule APIs
+
 ## Generate Schedule 
 ***
 Generate a schedule using a company's algorithm.
