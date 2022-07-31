@@ -71,6 +71,11 @@ e.g.
 
 A full example of this input can be found in the [temp_json_input](https://github.com/seng499-company2/algorithm1/tree/main/src/coursescheduler/temp_json_input) directory of the algorithm 1 repo.
 
+Note that:
+- In `coursePreferences`, the range of possible enthusiasm scores is 0 - 195.
+- In `preferredTimes`, each semester must be either null, or a dictionary of lists, where each list contains zero or more elements. If a semester is null, it indicates that the professor is on leave for that semester, and so will not be scheduled during that semester. If a list is empty for some day, it indicates no preference for that day.
+- `preferredCourseDaySpreads` indicates the timeslot configurations preferred by the professor. `TWF` indicates 50-minute blocks on Tuesday, Wednesday, and Friday, `MTh` indicates 80-minute blocks on Monday and Thursday, and `M`, `T`, `W`, `Th`, and `F` indicate a 170-minute block on the corresponding day.
+
 # Backend to Algorithm 2
 This section assumes that the capacityforecaster python package has already been installed. If not yet installed, view the [Algorithm2](https://github.com/seng499-company2/Documentation/wiki/Algorithm-2) wiki page under the "Setup" subsection.
 ## Forecaster Function
