@@ -14,7 +14,7 @@ _Please note:_
 This document contains information about the following user API(s):
 * [Login](#login)
 * [Get All Professors](#get-all-professors)
-* [Create new professor](#create-new-professor)
+* [Create New Professor](#create-new-professor)
 * [Update Professor](#update-professor)
 * [Delete Professor](#delete-professor)
 
