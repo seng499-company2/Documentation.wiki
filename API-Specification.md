@@ -671,6 +671,397 @@ Code
 
 # Preference APIs
 
+## Get a Professor's Preference
+***
+As an admin, get a specific preference for a professor and full list of course codes.
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+GET /api/preferences/{professor-id}
+
+### Request Form Data
+n/a
+
+### _Example Request_
+n/a
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| resource | preference | user preference |
+| course_code | string | Course name |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+{
+    "resource": {
+        "professor": "cberg",
+        "is_submitted": true,
+        "taking_sabbatical": false,
+        "sabbatical_length": "NONE",
+        "sabbatical_start_month": 0,
+        "preferred_times": {
+            "fall": {
+                "friday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "monday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "tuesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "thursday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "wednesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ]
+            },
+            "spring": {
+                "friday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "monday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "tuesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "thursday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "wednesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ]
+            },
+            "summer": {
+                "friday": [],
+                "monday": [],
+                "tuesday": [],
+                "thursday": [],
+                "wednesday": []
+            }
+        },
+        "courses_preferences": {
+            "CSC111": {
+                "difficulty": 1,
+                "willingness": 2
+            },
+            ...
+            "SENG499": {
+                "difficulty": 0,
+                "willingness": 0
+            }
+        },
+        "preferred_non_teaching_semester": "summer",
+        "preferred_courses_per_semester": {
+            "fall": 1,
+            "spring": 2,
+            "summer": 0
+        },
+        "preferred_course_day_spreads": [
+            "F",
+            "Th",
+            "T",
+            "W"
+        ]
+    },
+    "course_codes": [
+        "ECE360",
+        ...
+        "MATH122"
+    ]
+}
+```
+
+**Error**
+
+Code
+```
+```
+
+## Get Preferences
+***
+Get the preferences for the logged in user.
+
+### Authentication and Permissions
+Requires JWT Token in header.
+
+### URL
+GET /api/preferences/
+
+### Request Form Data
+n/a
+
+### _Example Request_
+n/a
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| resource | preference | user preference |
+| course_code | string | Course name |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+{
+    "resource": {
+        "professor": "cberg",
+        "is_submitted": true,
+        "taking_sabbatical": false,
+        "sabbatical_length": "NONE",
+        "sabbatical_start_month": 0,
+        "preferred_times": {
+            "fall": {
+                "friday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "monday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "tuesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "thursday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "wednesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ]
+            },
+            "spring": {
+                "friday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "monday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "tuesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "thursday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ],
+                "wednesday": [
+                    [
+                        "8:30",
+                        "9:00"
+                    ],
+                    ...
+                    [
+                        "21:30",
+                        "22:00"
+                    ]
+                ]
+            },
+            "summer": {
+                "friday": [],
+                "monday": [],
+                "tuesday": [],
+                "thursday": [],
+                "wednesday": []
+            }
+        },
+        "courses_preferences": {
+            "CSC111": {
+                "difficulty": 1,
+                "willingness": 2
+            },
+            ...
+            "SENG499": {
+                "difficulty": 0,
+                "willingness": 0
+            }
+        },
+        "preferred_non_teaching_semester": "summer",
+        "preferred_courses_per_semester": {
+            "fall": 1,
+            "spring": 2,
+            "summer": 0
+        },
+        "preferred_course_day_spreads": [
+            "F",
+            "Th",
+            "T",
+            "W"
+        ]
+    },
+    "course_codes": [
+        "ECE360",
+        ...
+        "MATH122"
+    ]
+}
+```
+
+**Error**
+
+Code
+```
+```
+
+
 # Schedule APIs
 
 ## Authorization
