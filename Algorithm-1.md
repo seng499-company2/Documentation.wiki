@@ -120,8 +120,8 @@ Soft Constraints for CSP 1:
 2. Professors are assigned to the number of courses per semester they prefer.
 
 Soft Constraints for CSP 2:
-1. Professors are scheduled to teach in timeslot configurations they prefer (ie 50-minute blocks on Tuesday, Wednesday, and Friday, 80-minute blocks on Monday and Thursday, or a 170-minute block on one day of the week).
-2. Professors are scheduled to teach during hours they prefer.
+1. Professors are scheduled to teach during hours they prefer.
+2. Professors are scheduled to teach in timeslot configurations they prefer (ie 50-minute blocks on Tuesday, Wednesday, and Friday, 80-minute blocks on Monday and Thursday, or a 170-minute block on one day of the week).
 
 In each CSP, the first soft constraint listed is given a greater weight than the second. This weighting is currently hard-coded in the return statement of the `satisfaction_score()` function of each soft constraint class. 
 
