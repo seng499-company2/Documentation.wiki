@@ -265,7 +265,17 @@ Code: 500 Internal Server Error
 Error: No possible schedule found for the given constraints while assigning professors. 
 ```
 
+**Error**
+
+
 Code: 500 Internal Server Error
 ```
 ERROR WITH ALGORITHMS
+```
+
+**Error**
+
+Code: 500 Internal Server Error
+```
+Error generating schedule! Did you initialize the database?
 ```
