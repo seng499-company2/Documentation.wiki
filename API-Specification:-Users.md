@@ -83,16 +83,15 @@ Requires JWT Token in header and user must be an admin.
 GET /api/users/
 
 ### Request Form Data
-n/a
+N/A
 
 ### _Example Request_
-```
-```
+N/A
 
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| list of users | AppUser | User information |
+| list of users | AppUser | Prof information |
 
 ### _Example Response_
 **Success**
@@ -303,3 +302,33 @@ The token also has the following user information encoded:
 * last_name
 
 which are used to determine what user is making the request and if they are an admin or not with the `is_superuser` field.
+
+If any requests that require authentication are sent without it, it will return:
+
+**Error**
+
+Code: 401 Unauthorized
+```
+{
+    "detail": "Given token not valid for any token type",
+    "code": "token_not_valid",
+    "messages": [
+        {
+            "token_class": "SlidingToken",
+            "token_type": "sliding",
+            "message": "Token is invalid or expired"
+        }
+    ]
+}
+```
+
+If the user does not have permissions to perform the request (e.g. not an admin), it will return:
+
+**Error**
+
+Code: 403 Forbidden
+```
+{
+    "detail": "You do not have permission to perform this action."
+}
+```
