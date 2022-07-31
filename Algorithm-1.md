@@ -171,17 +171,6 @@ Github actions is used for continuous integration (CI). The configuration yaml f
 If the algorithm is passed an input following the algorithm specification document, found here: [Algorithm Specification](https://docs.google.com/document/d/163L7pv6w5Z38rUrl2EwRJq-A9ZLllCIO9uYbUkdxi2s/edit?usp=sharing). The algorithm will output a valid schedule for the following calendar year (fall, spring, summer).
 
 More information about inputs and Backend to Algorithm 1 integration can be found here [[Integration|Integration]]
-### Overconstrained Input
-If the algorithm is passed over constrained inputs, it will return an error. Each error will display a general message of the possible error. In the case of over-constraints, the algorithm is unable to place a professor to a course where they are qualified and available. The error will be displayed as shown below.
-
-<img width="554" alt="Screen Shot 2022-07-30 at 7 09 27 PM" src="https://user-images.githubusercontent.com/49790257/182006634-bc13120a-91a6-492a-8f4e-718827b85233.png">
-
-When this error is produced, it means the CSP algorithm was unable to find an assignment for a professor to course, or course to time slot. In this case, the input would need to be loosened. The overconstrained error mainly occurs when a professor that has a PENG and is qualified and willing to teach a specific course is unavailable for that term.  
-
-
-### Erroneous Outputs
-If the algorithm is passed incorrectly formatted input, it will throw a schema error specifying the exact error. Below is an example of an input where the professor time preferences are set to None, when they should be an empty list or filled out. 
-<img width="1012" alt="Screen Shot 2022-07-30 at 7 14 31 PM" src="https://user-images.githubusercontent.com/49790257/182006754-fc775518-370b-4439-9bab-c320ec45de2c.png">
 
 
 ## Style Guide
