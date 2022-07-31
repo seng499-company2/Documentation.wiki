@@ -7,8 +7,10 @@ Here are all of the available APIs for the scheduling system. It is broken up by
 * [[ Preferences APIs |API Specification: Preferences]]
 * [[ Schedule APIs |API Specification: Schedule]]
 
+Cross-Origin Resource Sharing (CORS) is used to safely share resources between the frontend and backend systems. The backend/response Access-Control-Allow-Origin header allows the frontend origin to access its resources.
+
 # Backend to Algorithm 1
-This sections assumes that the coursescheduler python package has already been installed. If not yet installed, view the [Algorithm 1 wiki page](https://github.com/seng499-company2/Documentation/wiki/Algorithm-1) under the "Preqrequisites, Setup, and Tests" subsection.
+This sections assumes that the coursescheduler python package has already been installed. If not yet installed, view the [Algorithm 1 wiki page](https://github.com/seng499-company2/Documentation/wiki/Algorithm-1) under the "Prerequisites, Setup, and Tests" subsection.
 
 ## Schedule Generation Function
 coursescheduler has a single API function call:
