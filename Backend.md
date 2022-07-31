@@ -54,6 +54,7 @@ TODO
 ## Development Onboarding
 
 ### Prerequisites
+This application uses Django 4.0, which requires Python >=3.8. This application uses PostgreSQL; to run migrations, see [Database Migrations](#database-migrations).
 
 ### Setup
 
