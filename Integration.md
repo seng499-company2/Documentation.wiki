@@ -155,7 +155,11 @@ e.g.
 
 Note that:
 - Professors may be either null, or a dictionary specifying a professor. If a professor is specified, it will not be modified by the algorithm.
-- Timeslots must be either an empty list, or a list containing one time range. If a time range is specified, it will not be modified by the algorithm.
+- Timeslots must be a list which is either empty, or contains dictionaries defining a valid timeslot configuration. Valid timeslot configurations are any of the following:
+  - The same 50-minute block on each of Tuesday, Wednesday, and Friday
+  - The same 80-minute block on each of Monday and Thursday
+  - A 170-minute block on any day of the week.
+- If a timeslot configuration is specified, it will not be modified by the algorithm.
 
 If a schedule is generated successfully, the algorithm will return an object having the same structure as `schedule`, but with all fields specified (ie where every course section has been assigned a professor and timeslots). Also note that `maxCapacity` and `capacity` are not used by algorithm 1; they are outputs of algorithm 2, and are included only so they can be returned with the final output.
 
