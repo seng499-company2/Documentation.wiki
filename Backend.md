@@ -78,11 +78,10 @@ We use a [Github workflow](https://github.com/seng499-company2/back-end/blob/mai
 This application uses Django 4.0.1, which requires Python >=3.8. This application uses PostgreSQL; to run migrations, see [Database Migrations](#database-migrations).
 
 ### Setup
-TODO
-
-### Running Locally
 To run the application, first make sure you have [docker](https://docs.docker.com/desktop/) and [docker compose](https://docs.docker.com/compose/install/) installed.
 
+
+### Running Locally
 To build and run the application, from the root directory run:
 ```
 docker-compose up --build   //Add -d flag to run the containers in the background (detached mode)
