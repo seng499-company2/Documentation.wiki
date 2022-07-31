@@ -74,6 +74,85 @@ Note that:
 - In `preferredTimes`, each semester must be either null, or a dictionary of lists, where each list contains zero or more elements. If a semester is null, it indicates that the professor is on leave for that semester, and so will not be scheduled during that semester. If a list is empty for some day, it indicates no preference for that day.
 - `preferredCourseDaySpreads` indicates the timeslot configurations preferred by the professor. `TWF` indicates 50-minute blocks on Tuesday, Wednesday, and Friday, `MTh` indicates 80-minute blocks on Monday and Thursday, and `M`, `T`, `W`, `Th`, and `F` indicate a 170-minute block on the corresponding day.
 
+`schedule` is a python dictionary of lists. Each list contains information about the courses to be scheduled for one semester.
+
+e.g.
+```python
+{
+  "fall": [
+    {
+      "course": {
+        "code": "CSC111",
+        "title": "Fundamentals of Programming with Engineering Applications",
+        "pengRequired": {
+          "fall": true,
+          "spring": true,
+          "summer": false
+        },
+        "yearRequired": 1
+      },
+      "sections": [
+        {
+          "professor": null,
+          "maxCapacity": null,
+          "capacity": 140,
+          "timeSlots": []
+        },
+        {
+          "professor": null,
+          "maxCapacity": null,
+          "capacity": 60,
+          "timeSlots": []
+        }
+      ]
+    },
+    {
+      "course": {
+        "code": "ENGR110"
+        "title": "Design and Communication I",
+        "pengRequired": {
+          "fall": false,
+          "spring": false,
+          "summer": false
+        },
+        "yearRequired": 1
+      },
+      "sections": [
+        {
+          "professor": {
+            "id": "100",
+            "name": "Jane Doe"
+          },
+          "maxCapacity": null,
+          "capacity": 140,
+          "timeSlots": [
+            {
+              "dayOfWeek": "TUESDAY",
+              "timeRange": ["8:30", "9:20"]
+            },
+            {
+              "dayOfWeek": "WEDNESDAY",
+              "timeRange": ["8:30", "9:20"]
+            }
+            {
+              "dayOfWeek": "FRIDAY",
+              "timeRange": ["8:30", "9:20"]
+            }
+          ]
+        },
+        ...
+      ]
+    },
+  ],
+  "spring": [
+  ...
+  ],
+  "summer": [
+  ...
+  ]
+}
+```
+
 If `jsonDebug` is set to `True`, then `professors` and `schedule` are ignored, and the mock inputs in the [temp_json_input](https://github.com/seng499-company2/algorithm1/tree/main/src/coursescheduler/temp_json_input) directory of the algorithm 1 repo are used.
 
 # Backend to Algorithm 2
