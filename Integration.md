@@ -1,6 +1,62 @@
 # Backend to Frontend
 
 # Backend to Algorithm 1
+This sections assumes that the coursescheduler python package has already been installed. If not yet installed, view the [Algorithm 1 wiki page](https://github.com/seng499-company2/Documentation/wiki/Algorithm-1) under the "Preqrequisites, Setup, and Tests" subsection.
+
+## Schedule Generation Function
+coursescheduler has a single API function call:
+```python
+generate_schedule(professors, schedule, jsonDebug=False)
+```
+### Inputs
+* `professors` is a python list of dictionaries. Each dictionary corresponds to one professor, and includes information about the professor's qualifications and preferences.
+
+e.g.
+```python
+[
+  {
+    "id": "1",
+    "name": "Jane Doe",
+    "isPeng": true,
+    "facultyType": "RESEARCH",
+    "teachingObligations": 3,
+    "coursePreferences": [
+      {
+        "courseCode": "CSC225",
+        "enthusiasmScore": 78
+      },
+      ...
+    ],
+    "preferredTimes": {
+      "fall": {
+        "monday": [ ["8:30", "18:30"], ... ],
+        "tuesday": [...],
+        "wednesday": [...],
+        "thursday": [...],
+        "friday": [...],
+      },
+      "spring": {
+        ...
+      },
+      "summer": null
+    },
+    "preferredCoursesPerSemester": {
+      "fall": 3,
+      "spring": 0,
+      "summer": 0
+    },
+    "preferredNonTeachingSemester": "SPRING",
+    "preferredCourseDaySprads": [ "MTh", "TWF", "F" ]
+  },
+  {
+    "id": "2",
+    ...
+  },
+  ...
+]
+```
+
+A full example of this input can be found in the [temp_json_input](https://github.com/seng499-company2/algorithm1/tree/main/src/coursescheduler/temp_json_input) directory of the algorithm 1 repo.
 
 # Backend to Algorithm 2
 This section assumes that the capacityforecaster python package has already been installed. If not yet installed, view the [Algorithm2](https://github.com/seng499-company2/Documentation/wiki/Algorithm-2) wiki page under the "Setup" subsection.
