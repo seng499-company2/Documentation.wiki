@@ -15,7 +15,7 @@ Algorithm 1 has the purpose of generating a valid schedule based on a selected l
 
 Algorithm 2 has the purpose of generating class capacities and max capacities for a given schedule. Algorithm 2 is also a package imported by backend and therefore is also run on the backend infrastructure. 
 
-The technical documentation for Company 2's capstone project can be found in the following wiki pages:
+The technical documentation for the project can be found in the following wiki pages:
 
 [[Frontend|Frontend]]
 
