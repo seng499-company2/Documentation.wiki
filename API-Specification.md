@@ -1,3 +1,7 @@
+TODO: Add error response
+TODO: Figure out what to do for request for data
+TODO: Add jwt token header info
+
 # User APIs
 
 ## Login
@@ -673,7 +677,7 @@ Code
 
 ## Get a Professor's Preference
 ***
-As an admin, get a specific preference for a professor and full list of course codes.
+As an admin, get the preferences for a professor and full list of course codes.
 
 ### Authentication and Permissions
 Requires JWT Token in header and user must be an admin.
@@ -866,9 +870,228 @@ Code
 ```
 ```
 
+## Update Preferences
+***
+As an admin, update the preferences for a professor.
+
+### Authentication and Permissions
+Requires JWT Token in header and user must be an admin.
+
+### URL
+POST /api/preferences/{professor-id}
+
+### Request Form Data
+n/a
+
+### _Example Request_
+```
+{
+    "professor": "cberg",
+    "is_submitted": true,
+    "taking_sabbatical": true,
+    "sabbatical_length": "HALF",
+    "sabbatical_start_month": 1,
+    "preferred_times": {
+        "fall": {
+            "friday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "monday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "tuesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "thursday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "wednesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ]
+        },
+        "spring": null,
+        "summer": null
+    },
+    "courses_preferences": {
+        "CSC111": {
+            "difficulty": 1,
+            "willingness": 2
+        },
+        ...
+        "SENG499": {
+            "difficulty": 0,
+            "willingness": 0
+        }
+    },
+    "preferred_non_teaching_semester": "",
+    "preferred_courses_per_semester": {
+        "fall": 1,
+        "spring": 0,
+        "summer": 0
+    },
+    "preferred_course_day_spreads": [
+        "F",
+        "Th",
+        "T",
+        "W"
+    ]
+}
+```
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| preference | preference | user preference |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+{
+    "professor": "cberg",
+    "is_submitted": true,
+    "taking_sabbatical": true,
+    "sabbatical_length": "HALF",
+    "sabbatical_start_month": 1,
+    "preferred_times": {
+        "fall": {
+            "friday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "monday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "tuesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "thursday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "wednesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ]
+        },
+        "spring": null,
+        "summer": null
+    },
+    "courses_preferences": {
+        "CSC111": {
+            "difficulty": 1,
+            "willingness": 2
+        },
+        ...
+        "SENG499": {
+            "difficulty": 0,
+            "willingness": 0
+        }
+    },
+    "preferred_non_teaching_semester": "",
+    "preferred_courses_per_semester": {
+        "fall": 1,
+        "spring": 0,
+        "summer": 0
+    },
+    "preferred_course_day_spreads": [
+        "F",
+        "Th",
+        "T",
+        "W"
+    ]
+}
+```
+
+**Error**
+
+Code
+```
+```
+
+
+
 ## Get Preferences
 ***
-Get the preferences for the logged in user.
+Get the preferences for the logged in professor.
 
 ### Authentication and Permissions
 Requires JWT Token in header.
@@ -1051,6 +1274,223 @@ Code: 200 OK
         "ECE360",
         ...
         "MATH122"
+    ]
+}
+```
+
+**Error**
+
+Code
+```
+```
+
+## Update Preferences
+***
+Update the preferences for the logged in user.
+
+### Authentication and Permissions
+Requires JWT Token in header and professor being updated must be the logged in user.
+
+### URL
+POST /api/preferences/
+
+### Request Form Data
+n/a
+
+### _Example Request_
+```
+{
+    "professor": "cberg",
+    "is_submitted": true,
+    "taking_sabbatical": true,
+    "sabbatical_length": "HALF",
+    "sabbatical_start_month": 1,
+    "preferred_times": {
+        "fall": {
+            "friday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "monday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "tuesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "thursday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "wednesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ]
+        },
+        "spring": null,
+        "summer": null
+    },
+    "courses_preferences": {
+        "CSC111": {
+            "difficulty": 1,
+            "willingness": 2
+        },
+        ...
+        "SENG499": {
+            "difficulty": 0,
+            "willingness": 0
+        }
+    },
+    "preferred_non_teaching_semester": "",
+    "preferred_courses_per_semester": {
+        "fall": 1,
+        "spring": 0,
+        "summer": 0
+    },
+    "preferred_course_day_spreads": [
+        "F",
+        "Th",
+        "T",
+        "W"
+    ]
+}
+```
+
+### Response Form Data
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| preference | preference | user preference |
+
+### _Example Response_
+**Success**
+
+Code: 200 OK
+```
+{
+    "professor": "cberg",
+    "is_submitted": true,
+    "taking_sabbatical": true,
+    "sabbatical_length": "HALF",
+    "sabbatical_start_month": 1,
+    "preferred_times": {
+        "fall": {
+            "friday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "monday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "tuesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "thursday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ],
+            "wednesday": [
+                [
+                    "8:30",
+                    "9:00"
+                ],
+                ...
+                [
+                    "21:30",
+                    "22:00"
+                ]
+            ]
+        },
+        "spring": null,
+        "summer": null
+    },
+    "courses_preferences": {
+        "CSC111": {
+            "difficulty": 1,
+            "willingness": 2
+        },
+        ...
+        "SENG499": {
+            "difficulty": 0,
+            "willingness": 0
+        }
+    },
+    "preferred_non_teaching_semester": "",
+    "preferred_courses_per_semester": {
+        "fall": 1,
+        "spring": 0,
+        "summer": 0
+    },
+    "preferred_course_day_spreads": [
+        "F",
+        "Th",
+        "T",
+        "W"
     ]
 }
 ```
