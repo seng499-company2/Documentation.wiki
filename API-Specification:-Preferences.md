@@ -4,7 +4,7 @@ Here are all of the available APIs for the scheduling system. It is broken up by
 * [Preference APIs](#preference-apis)
 * [[ Schedule APIs |API Specification: Schedule]]
 
-Please note that due to the nature of this topic the real data return produces a long response, therefore some example requests and response data have been shorten as indicating by **...** to make this document more readable.
+Please note that due to the nature of this topic, the real data returned produces a long response, therefore some example request and response data have been shorten as indicating by a **...** to make this document more readable.
 
 
 # Preference APIs
