@@ -24,7 +24,8 @@ The algorithm models the problem as a two constraint satisfaction problems (CSP)
 The stages above are executed in a thread; if an error or timeout occurs, the thread terminates and returns an error message. These stages are detailed in the next section.
 
 Dataflow Diagram:
-<img width="1001" alt="Screen Shot 2022-07-31 at 12 58 31 PM" src="https://user-images.githubusercontent.com/49790257/182043038-061e39da-40d6-4378-8b44-372e750d3df7.png">
+<img width="1063" alt="Screen Shot 2022-07-31 at 1 42 17 PM" src="https://user-images.githubusercontent.com/49790257/182044591-71ee34f0-3078-43e8-bc13-3a87b49a6a5b.png">
+
 
   
 ## Execution Stages
