@@ -27,12 +27,10 @@ Requires JWT Token in header and user must be an admin.
 GET /api/courses/
 
 ### Request Form Data
-n/a
+N/A
 
 ### _Example Request Data_
-```
-n/a
-```
+N/A
 
 ### Response Form Data
 | Parameter   | Type | Description |
@@ -139,12 +137,6 @@ Code: 200 OK
 ]
 ```
 
-**Error**
-
-Code
-```
-```
-
 ## Create Course
 Create a new course with given information.
 
@@ -157,7 +149,13 @@ POST /api/courses/
 ### Request Form Data
 | Parameter   | Type | Description | Requirement Type |
 | ----------- | ---- | ----------- | ---------------- |
-| course | course | course information | required | 
+| course_code | string | identifying course code | Required | 
+| course_title | string | title for course | Required | 
+| pengRequired | json | indicates if professor needs a PENG to teach for the semester | Required | 
+| year_required | int | year required for student to enroll in class | Required |
+| fall_sections | A_CourseSection | Information about a course section | Optional | 
+| spring_sections | A_CourseSection | Information about a course section | Optional | 
+| summer_sections | A_CourseSection | Information about a course section | Optional | 
 
 ### _Example Request Data_
 ```
@@ -187,7 +185,10 @@ POST /api/courses/
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| course | course | Course information |
+| course_code | string | identifying course code |
+| course_title | string | title for course | required | 
+| pengRequired | json | indicates if professor needs a PENG to teach for the semester |
+| year_required | int | year required for student to enroll in class |
 
 ### _Example Response_
 **Success**
@@ -208,8 +209,9 @@ Code: 200 OK
 
 **Error**
 
-Code
+Code: 400 Bad Request
 ```
+yearRequired
 ```
 
 ## Get Course
@@ -225,14 +227,13 @@ POST /api/courses/{course_code}
 N/A
 
 ### _Example Request Data_
-```
-```
+N/A
 
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
 | course | course | Course information |
-| willingProfessors | User | Professor willing to teach |
+| willingProfessors | appUser | Professor willing to teach |
 
 ### _Example Response_
 **Success**
@@ -283,9 +284,8 @@ Code: 200 OK
 
 **Error**
 
-Code
-```
-```
+Code: 404 Not Found
+
 
 ## Update Course
 Update a course's information.
@@ -299,7 +299,13 @@ POST /api/courses/{course_code}
 ### Request Form Data
 | Parameter   | Type | Description | Requirement Type |
 | ----------- | ---- | ----------- | ---------------- |
-| course | course | course information | required | 
+| course_code | string | identifying course code | Required | 
+| course_title | string | title for course | Required | 
+| pengRequired | json | indicates if professor needs a PENG to teach for the semester | Required | 
+| year_required | int | year required for student to enroll in class | Required |
+| fall_sections | A_CourseSection | Information about a course section | Optional | 
+| spring_sections | A_CourseSection | Information about a course section | Optional | 
+| summer_sections | A_CourseSection | Information about a course section | Optional | 
 
 ### _Example Request Data_
 ```
@@ -327,9 +333,15 @@ POST /api/courses/{course_code}
 ```
 
 ### Response Form Data
-| Parameter   | Type | Description |
-| ----------- | ---- | ----------- |
-| course | course | Course information |
+| Parameter   | Type | Description | 
+| ----------- | ---- | ----------- | 
+| course_code | string | identifying course code | 
+| course_title | string | title for course | 
+| pengRequired | json | indicates if professor needs a PENG to teach for the semester |
+| year_required | int | year required for student to enroll in class |
+| fall_sections | A_CourseSection | Information about a course section |
+| spring_sections | A_CourseSection | Information about a course section |
+| summer_sections | A_CourseSection | Information about a course section |
 
 ### _Example Response_
 **Success**
@@ -337,37 +349,37 @@ POST /api/courses/{course_code}
 Code: 200 OK
 ```
 {
-    "course_code": "SENG499",
-    "course_title": "Design Project II",
+    "course_code": "SENG599",
+    "course_title": "This test course does not exist, but has been updated",
     "pengRequired": {
-        "fall": false,
-        "spring": false,
+        "fall": true,
+        "spring": true,
         "summer": false
     },
-    "yearRequired": 4,
-    "fall_sections": [],
-    "spring_sections": [],
-    "summer_sections": [
+    "yearRequired": 3,
+    "fall_sections": [
         {
-            "professor": null,
-            "capacity": 0,
-            "maxCapacity": 250,
-            "timeSlots": []
-        },
-        {
-            "professor": null,
-            "capacity": 0,
-            "maxCapacity": 250,
+            "professor": {
+                "id": 0,
+                "name": "Boss Hog"
+            },
+            "capacity": 251,
+            "maxCapacity": 300,
             "timeSlots": []
         }
-    ]
+    ],
+    "spring_sections": [],
+    "summer_sections": []
 }
 ```
 
 **Error**
 
-Code
+Code: 400 Bad Request
 ```
+{
+    "error": "The associated course object does not exist!"
+}
 ```
 
 ## Delete Course
@@ -392,11 +404,7 @@ N/A
 **Success**
 
 Code: 204 No Content
-```
-```
 
 **Error**
 
-Code
-```
-```
+Code: 404 Not Found
