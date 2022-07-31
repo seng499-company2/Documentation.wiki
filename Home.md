@@ -1,6 +1,6 @@
 Welcome to the Documentation wiki!
 
-The technical documentation can be found in the following wikis:
+The technical documentation for Company 2's capstone project can be found in the following wikis:
 
 [[Frontend|Frontend]]
 
