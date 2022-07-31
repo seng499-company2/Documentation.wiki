@@ -53,7 +53,7 @@ Its main tasks are to:
 Further documentation can be found in the code: [determination.py](https://github.com/seng499-company2/algorithm2/blob/master/src/forecaster/determination.py)
 
 ### Statistical 
-This modules purpose is to forecast capacities using historical enrolment data as input. The module uses python `pmdarima` package (a package that implements auto ARIMA) to forecast capacities given historical course enrolment data. 
+This modules purpose is to forecast capacities using historical enrolment data as input. The module uses python `pmdarima` package (a package that implements auto ARIMA) to forecast capacities given historical course enrolment data. The capacities are determined using statistical time series forecasting where the optimal parameters for the model are calculated for each dataset.
 
 Its main tasks are to:
 * Assign a capacity for each course marked by the guarantor
