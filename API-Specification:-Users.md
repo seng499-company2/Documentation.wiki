@@ -54,14 +54,22 @@ Code: 200 OK
 
 **Error**
 
-Code:
+Code: 401 Unauthorized
 ```
+{
+    "detail": "No active account found with the given credentials"
+}
 ```
 
 **Error**
 
-Code: 
+Code: 400 Bad Request
 ```
+{
+    "password": [
+        "This field is required."
+    ]
+}
 ```
 
 
@@ -293,4 +301,5 @@ The token also has the following user information encoded:
 * email
 * first_name
 * last_name
-which is used to determine what user is making the request and if they are an admin or not with the `is_superuser` field.
+
+which are used to determine what user is making the request and if they are an admin or not with the `is_superuser` field.
