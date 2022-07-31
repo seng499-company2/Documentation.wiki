@@ -93,7 +93,9 @@ To populate the database with pre-configured courses & professor information, op
 The script populates the database and writes to the `data/` directory. The script makes sure the initialization is only one once.
 If run a second time, the script would skip the initialization step.
 
-### Further Development
+### Future Development
+This project was built using the GitFlow workflow model, where development was done in features and branched directly off of `main` for development, then features were put up for PR before being merged into `main`. The current state of the project exists on the `main` branch.
+
 When developing the app, if you add or modify Django `models`, you will have to apply them to the database. See the [Database Migrations](#database-migrations) sections for more information. If you have the admin user created as well, you can hit the admin endpoint through [http://localhost:8000/admin](http://localhost:8000/admin) to view users, groups and any registered models you've created. More information found in [Django Admin Page](#django-admin-page).
 
 #### Database Migrations
