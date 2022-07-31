@@ -60,7 +60,7 @@ TODO
 ## Development Onboarding
 
 ### Prerequisites
-This application uses Django 4.0, which requires Python >=3.8. This application uses PostgreSQL; to run migrations, see [Database Migrations](#database-migrations).
+This application uses Django 4.0.1, which requires Python >=3.8. This application uses PostgreSQL; to run migrations, see [Database Migrations](#database-migrations).
 
 ### Setup
 TODO
@@ -95,6 +95,8 @@ If run a second time, the script would skip the initialization step.
 
 ### Future Development
 This project was built using the GitFlow workflow model, where development was done in features and branched directly off of `main` for development, then features were put up for PR before being merged into `main`. The current state of the project exists on the `main` branch.
+
+Since the app has been containerized, any changes that you make will be picked up by Docker as long as the application is running. 
 
 When developing the app, if you add or modify Django `models`, you will have to apply them to the database. See the [Database Migrations](#database-migrations) sections for more information. If you have the admin user created as well, you can hit the admin endpoint through [http://localhost:8000/admin](http://localhost:8000/admin) to view users, groups and any registered models you've created. More information found in [Django Admin Page](#django-admin-page).
 
@@ -152,7 +154,9 @@ OR alternatively, on Unix-like systems:
 $ ./test.sh
 ```  
 
-will bring up all docker containers, run the tests, and teardown the docker containers. 
+will bring up all docker containers, run the tests, and teardown the docker containers.
+
+Lastly, for the full documentation of developer-related help, see the README in the repository.
 
 ### CI/CD
 
