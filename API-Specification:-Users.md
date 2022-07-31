@@ -4,7 +4,11 @@ Here are all of the available APIs for the scheduling system. It is broken up by
 * [[ Preferences APIs |API Specification: Preferences]]
 * [[ Schedule APIs |API Specification: Schedule]]
 
-Please note that due to the nature of this topic, the real data returned produces a long response, therefore some example request and response data have been shorten as indicating by a **...** to make this document more readable.
+
+_Please note:_
+
+1. For cases where you see non-primitive data types in the form data, please refer to our [database documentation](https://github.com/seng499-company2/Documentation/wiki/Backend#database-schemas) for detailed information.
+2. Due to the nature of this topic, the real data returned produces a long response. Therefore, to make this document more readable some example request and response data have been shorten as indicated by **...** in the example
 
 # User APIs
 This document contains information about the following user API(s):
@@ -91,10 +95,11 @@ N/A
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| list of users | AppUser | Prof information |
+| List of users | AppUser | Prof information |
 
 ### _Example Response_
 **Success**
+
 Code: 200 OK
 ```
 [
@@ -125,11 +130,6 @@ Code: 200 OK
 ]
 ```
 
-**Error**
-Code
-```
-```
-
 ## Create New Professor
 Create a new professor based on information given and create associated preferences with default values.
 
@@ -142,8 +142,10 @@ POST /api/users/
 ### Request Form Data
 | Parameter   | Type | Description | Requirement Type |
 | ----------- | ---- | ----------- | ---------------- |
-| username | string | netlink id | required | 
-| password | string | netlink account password | required |
+| user | User | Basic user information | required | 
+| prof_type | string | type of professor | Optional |
+| is_peng | boolean | indicates if user has their PENG | Optional |
+| is_form_submitted | boolean | indicates if user has submitted their preferences | required |
 
 ### _Example Request_
 ```
@@ -188,8 +190,9 @@ Code: 201 Created
 
 **Error**
 
-Code
+Code: 400 Bad Requests
 ```
+is_form_submitted
 ```
 
 ## Update Professor
@@ -204,8 +207,10 @@ POST /api/users/{professor-username}
 ### Request Form Data
 | Parameter   | Type | Description | Requirement Type |
 | ----------- | ---- | ----------- | ---------------- |
-| username | string | netlink id | required | 
-| password | string | netlink account password | required |
+| user | User | Basic user information | required | 
+| prof_type | string | type of professor | Optional |
+| is_peng | boolean | indicates if user has their PENG | Optional |
+| is_form_submitted | boolean | indicates if user has submitted their preferences | required |
 
 ### _Example Request_
 ```
@@ -250,10 +255,7 @@ Code: 200 OK
 
 **Error**
 
-Code
-```
-```
-
+Code: 404 Not Found
 
 ## Delete Professor
 Delete professor from the system.
@@ -268,8 +270,7 @@ DELETE /api/users/{professor-username}
 N/A
 
 ### _Example Request_
-```
-```
+N/A
 
 ### Response Form Data
 N/A
@@ -278,14 +279,10 @@ N/A
 **Success**
 
 Code: 204 No Content
-```
-```
 
 **Error**
 
-Code
-```
-```
+Code: 404 Not Found
 
 ## Authorization and Permissions
 For requests that require authorization, the header must contain the following:
