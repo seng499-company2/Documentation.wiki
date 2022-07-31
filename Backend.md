@@ -55,7 +55,7 @@ TODO
 After doing a through and careful comparison ([deployment report](https://docs.google.com/document/d/12BIbUfy8PcUx8_SZv8LXNFMAzxrmTzSx_-kDTz-JR2w/edit#heading=h.f27z7y7md78c)) of a few different deployment platforms, we decided to deploy our system on AWS.
 
 #### AWS EC2 Instance (Prod)
-For our production instance, we decided to host it on an AWS EC2 instance. We created an EC2 instance, and followed the below mentioned steps so that the system can be deployed programatically
+For our production instance, we decided to host it on an AWS EC2 instance. One of the reasons to go with EC2 instead of ECS (which was the logical choice since our app is containerized) was to create a platform independence with our deployment (CD) mechanism (explained below). We created an EC2 instance, and followed the below mentioned steps so that the system can be deployed programatically
 
 * Install `docker`
 * Install `docker compose` (new version without the `-`)
@@ -73,7 +73,9 @@ We use a [Github workflow](https://github.com/seng499-company2/back-end/blob/mai
 * Lastly, the script stops and remove all running containers and images (to conserve storage and other resources) and starts the app using `docker compose`
 
 #### CI/CD Pipeline
-...
+We run two Github workflows
+* Django CI - This workflow runs all our tests with the latest version of the app and makes sure we add no breaking changes. This runs on every push (even in dev/feature branches) on a PR
+* AWS CD - This is the workflow that deploys the application to a server (EC2 instance) but the script is platform independent (as explained above). Unlike the above workflow, we only trigger this workflow when we tag a release on Github. This way we can be sure about what version of the code is running in production and we can be super selective and careful about deploying to production - making sure no bugs or breaking changes get in production.
 
 ## Development Onboarding
 
