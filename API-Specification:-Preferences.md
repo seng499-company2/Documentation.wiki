@@ -28,14 +28,14 @@ GET /api/preferences/{professor-id}
 ### Request Form Data
 n/a
 
-### _Example Request_
+### _Example Request Data_
 n/a
 
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| resource | preference | user preference |
-| course_code | string | Course name |
+| resource | preference | professor's preference for teaching courses |
+| list of course_codes | string | identifying course code |
 
 ### _Example Response_
 **Success**
@@ -62,39 +62,7 @@ Code: 200 OK
                         "22:00"
                     ]
                 ],
-                "monday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "tuesday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "thursday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
+                ...
                 "wednesday": [
                     [
                         "8:30",
@@ -119,39 +87,7 @@ Code: 200 OK
                         "22:00"
                     ]
                 ],
-                "monday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "tuesday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "thursday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
+                ...
                 "wednesday": [
                     [
                         "8:30",
@@ -206,9 +142,8 @@ Code: 200 OK
 
 **Error**
 
-Code
-```
-```
+Code: 404 Not Found
+
 
 ## Update Preferences as Admin
 As an admin, update the preferences for a professor.
@@ -220,9 +155,20 @@ Requires JWT Token in header and user must be an admin.
 POST /api/preferences/{professor-id}
 
 ### Request Form Data
-n/a
+| Parameter   | Type | Description | Requirement Type |
+| ----------- | ---- | ----------- | ---------------- |
+| professor | string | netlink id | required | 
+| is_submitted | boolean | indicates if the professor has submitted their preferences | optional |
+| taking_sabbatical | boolean | indicates if the professor is taking sabbatical | optional |
+| sabbatical_length | boolean | length of sabbatical | required |
+| sabbatical_start_month | int | starting month for sabbatical | required |
+| preferred_times | JSON | preferred teaching times per semester | required |
+| courses_preferences | JSON | preferences for teaching courses | required |
+| preferred_non_teaching_semester | string | preferred semester to not teach | optional |
+| preferred_courses_per_semester | JSON | preferred number of courses per semester | required |
+| preferred_course_day_spreads | Array | preferred days to teach during the week | optional |
 
-### _Example Request_
+### _Example Request Data_
 ```
 {
     "professor": "cberg",
@@ -243,39 +189,7 @@ n/a
                     "22:00"
                 ]
             ],
-            "monday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "tuesday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "thursday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
+            ...
             "wednesday": [
                 [
                     "8:30",
@@ -320,7 +234,16 @@ n/a
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| preference | preference | user preference |
+| professor | string | netlink id |
+| is_submitted | boolean | indicates if the professor has submitted their preferences |
+| taking_sabbatical | boolean | indicates if the professor is taking sabbatical |
+| sabbatical_length | boolean | length of sabbatical | 
+| sabbatical_start_month | int | starting month for sabbatical | 
+| preferred_times | JSON | preferred teaching times per semester | 
+| courses_preferences | JSON | preferences for teaching courses | 
+| preferred_non_teaching_semester | string | preferred semester to not teach |
+| preferred_courses_per_semester | JSON | preferred number of courses per semester | 
+| preferred_course_day_spreads | Array | preferred days to teach during the week |
 
 ### _Example Response_
 **Success**
@@ -346,39 +269,7 @@ Code: 200 OK
                     "22:00"
                 ]
             ],
-            "monday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "tuesday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "thursday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
+            ...
             "wednesday": [
                 [
                     "8:30",
@@ -422,9 +313,19 @@ Code: 200 OK
 
 **Error**
 
-Code
+Code: 400 Bad Request
 ```
+{
+    "Error": [
+        "Sabbatical must start in January or July. Month 6 invalid"
+    ]
+}
 ```
+
+**Error**
+
+Code: 404 Not Found
+
 
 ## Get Preferences as Prof
 Get the preferences for the logged in professor.
@@ -438,14 +339,14 @@ GET /api/preferences/
 ### Request Form Data
 n/a
 
-### _Example Request_
+### _Example Request Data_
 n/a
 
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| resource | preference | user preference |
-| course_code | string | Course name |
+| resource | preference | professor's preference for teaching courses |
+| list of course_codes | string | identifying course code |
 
 ### _Example Response_
 **Success**
@@ -472,39 +373,7 @@ Code: 200 OK
                         "22:00"
                     ]
                 ],
-                "monday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "tuesday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "thursday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
+                ...
                 "wednesday": [
                     [
                         "8:30",
@@ -529,39 +398,7 @@ Code: 200 OK
                         "22:00"
                     ]
                 ],
-                "monday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "tuesday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
-                "thursday": [
-                    [
-                        "8:30",
-                        "9:00"
-                    ],
-                    ...
-                    [
-                        "21:30",
-                        "22:00"
-                    ]
-                ],
+                ...
                 "wednesday": [
                     [
                         "8:30",
@@ -614,11 +451,6 @@ Code: 200 OK
 }
 ```
 
-**Error**
-
-Code
-```
-```
 
 ## Update Preferences as Prof
 Update the preferences for the logged in user.
@@ -630,9 +462,20 @@ Requires JWT Token in header and professor being updated must be the logged in u
 POST /api/preferences/
 
 ### Request Form Data
-n/a
+| Parameter   | Type | Description | Requirement Type |
+| ----------- | ---- | ----------- | ---------------- |
+| professor | string | netlink id | required | 
+| is_submitted | boolean | indicates if the professor has submitted their preferences | optional |
+| taking_sabbatical | boolean | indicates if the professor is taking sabbatical | optional |
+| sabbatical_length | boolean | length of sabbatical | required |
+| sabbatical_start_month | int | starting month for sabbatical | required |
+| preferred_times | JSON | preferred teaching times per semester | required |
+| courses_preferences | JSON | preferences for teaching courses | required |
+| preferred_non_teaching_semester | string | preferred semester to not teach | optional |
+| preferred_courses_per_semester | JSON | preferred number of courses per semester | required |
+| preferred_course_day_spreads | Array | preferred days to teach during the week | optional |
 
-### _Example Request_
+### _Example Request Data_
 ```
 {
     "professor": "cberg",
@@ -653,39 +496,7 @@ n/a
                     "22:00"
                 ]
             ],
-            "monday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "tuesday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "thursday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
+            ...
             "wednesday": [
                 [
                     "8:30",
@@ -730,7 +541,16 @@ n/a
 ### Response Form Data
 | Parameter   | Type | Description |
 | ----------- | ---- | ----------- |
-| preference | preference | user preference |
+| professor | string | netlink id |
+| is_submitted | boolean | indicates if the professor has submitted their preferences |
+| taking_sabbatical | boolean | indicates if the professor is taking sabbatical |
+| sabbatical_length | boolean | length of sabbatical | 
+| sabbatical_start_month | int | starting month for sabbatical | 
+| preferred_times | JSON | preferred teaching times per semester | 
+| courses_preferences | JSON | preferences for teaching courses | 
+| preferred_non_teaching_semester | string | preferred semester to not teach |
+| preferred_courses_per_semester | JSON | preferred number of courses per semester | 
+| preferred_course_day_spreads | Array | preferred days to teach during the week |
 
 ### _Example Response_
 **Success**
@@ -756,39 +576,7 @@ Code: 200 OK
                     "22:00"
                 ]
             ],
-            "monday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "tuesday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
-            "thursday": [
-                [
-                    "8:30",
-                    "9:00"
-                ],
-                ...
-                [
-                    "21:30",
-                    "22:00"
-                ]
-            ],
+            ...
             "wednesday": [
                 [
                     "8:30",
@@ -832,6 +620,14 @@ Code: 200 OK
 
 **Error**
 
-Code
+Code: 400 Bad Request
 ```
+courses_preferences
+```
+
+**Error**
+
+Code: 401 Unauthorized
+```
+QUIT TRYING TO EDIT THE PREFERENCES OF OTHER PROFS
 ```
