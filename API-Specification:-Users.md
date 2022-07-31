@@ -19,7 +19,7 @@ This document contains information about the following user API(s):
 * [Delete Professor](#delete-professor)
 
 ## Login
-Authenticates the user’s credentials against the database, and returns a Sliding JWT token (valid for 24H). Subsequent requests require this token in the header, see [authorization(#authorization) for example. The token also has the following user information encoded:
+Authenticates the user’s credentials against the database, and returns a Sliding JWT token (valid for 24H). Subsequent requests require this token in the header, see [authorization](#authorization) for example. The token also has the following user information encoded:
 * is_superuser
 * username
 * email
