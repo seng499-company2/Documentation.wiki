@@ -47,7 +47,7 @@ Our custom API acts as the application's interface between the Frontend UI and t
 
 
 ### Database Schemas
-TODO
+![scheduler_django_models.png](https://github.com/seng499-company2/Documentation/blob/main/imgs/scheduler_django_models.png)
 
 
 ### Deployment
