@@ -97,6 +97,27 @@ The scheduling problem is decomposed into two CSPs to improve performance, since
 ### Backtracking Search Optimizations
 Both backtracking searches use the minimum-remaining-values heuristic for variable selection since this heuristic provided a greater speedup than the degree heuristic for variable selection, which was also implemented. Forward-checking (where the search space is dynamically reduced as the search progresses) was implemented but ultimately not used, since the additional overhead outweighed the benefits when tested on representative inputs, resulting in a slightly slower execution time.
 
+### Constraints
+#### Hard Constraints
+There are hard constraints created for each of the constraints that must be satisfied in the scheduler algorithm. Currently some hard constraints are not implemented using the CSP constraint class, but directly in the domain assignment. 
+These hard constraints include:
+- Qualified Course Prof: The professors are only assigned to courses they are qualified for. 
+- Course Requires PENG: Only the professors with PENG's are assigned to courses that require a PENG.
+- Research Professor Semester Off: Ensures the researching professor will get 1 semester off of their closing from their `preferredNonTeachingSemester`. 
+
+Hard Constraints currently in use:
+- Professor Teaching Load: Ensures the professor's maximum teaching load, an integer, is not violated.
+- Course Time Slot Conflicts: Courses in the same year will not have conflicting time slots. And a professor's courses will not conflict.  
+- Professor On Leave: The professor that is on leave will not be scheduled:
+> Currently only considers the teaching professors in need of 1 or 2 semesters off, as the `teachingObligations` will always be satisfied and the researching professors will always have their leave fulfilled. 
+
+
+#### Soft Constraints
+The soft constraints are split into 2 classes. One class for CSP 1, and one class for CSP 2. 
+Soft Constraint for CSP 1:
+
+Soft Constraint for CSP 2:
+
 # Development
 ## Prerequisites, Setup, and Tests
 Setup instructions for development and testing can be found in the [README](https://github.com/seng499-company2/algorithm1/blob/main/README.md).
