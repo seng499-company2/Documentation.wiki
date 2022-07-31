@@ -29,7 +29,7 @@ GET /api/courses/
 ### Request Form Data
 n/a
 
-### _Example Request_
+### _Example Request Data_
 ```
 n/a
 ```
@@ -159,7 +159,7 @@ POST /api/courses/
 | ----------- | ---- | ----------- | ---------------- |
 | course | course | course information | required | 
 
-### _Example Request_
+### _Example Request Data_
 ```
 {
         "course_code": "SENG599",
@@ -224,7 +224,7 @@ POST /api/courses/{course_code}
 ### Request Form Data
 N/A
 
-### _Example Request_
+### _Example Request Data_
 ```
 ```
 
@@ -301,7 +301,7 @@ POST /api/courses/{course_code}
 | ----------- | ---- | ----------- | ---------------- |
 | course | course | course information | required | 
 
-### _Example Request_
+### _Example Request Data_
 ```
 {
     "course_code": "SENG599",
@@ -382,9 +382,8 @@ DELETE /api/courses/{course_code}
 ### Request Form Data
 N/A
 
-### _Example Request_
-```
-```
+### _Example Request Data_
+N/A
 
 ### Response Form Data
 N/A
