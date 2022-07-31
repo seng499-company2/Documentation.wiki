@@ -166,7 +166,7 @@ If a schedule is generated successfully, the algorithm will return an object hav
 If `jsonDebug` is set to `True`, then `professors` and `schedule` are ignored, and the mock inputs in the [temp_json_input](https://github.com/seng499-company2/algorithm1/tree/main/src/coursescheduler/temp_json_input) directory of the algorithm 1 repo are used.
 
 ### Errors
-#### Overconstrained Input
+#### Overconstrained Input Error
 If the algorithm is passed over constrained inputs, it will return an error. Each error will display a general message of the possible error. In the case of over-constraints, the algorithm is unable to place a professor to a course where they are qualified and available. The error will be displayed as shown below.
 
 <img width="554" alt="Screen Shot 2022-07-30 at 7 09 27 PM" src="https://user-images.githubusercontent.com/49790257/182006634-bc13120a-91a6-492a-8f4e-718827b85233.png">
@@ -174,7 +174,7 @@ If the algorithm is passed over constrained inputs, it will return an error. Eac
 When this error is produced, it means the CSP algorithm was unable to find an assignment for a professor to course, or course to time slot. In this case, the input would need to be loosened. The overconstrained error mainly occurs when a professor that has a PENG and is qualified and willing to teach a specific course is unavailable for that term.  
 
 
-#### Erroneous Outputs
+#### Erroneous Outputs 
 If the algorithm is passed incorrectly formatted input, it will throw a schema error specifying the exact error. Below is an example of an input where the professor time preferences are set to None, when they should be an empty list or filled out. 
 <img width="1012" alt="Screen Shot 2022-07-30 at 7 14 31 PM" src="https://user-images.githubusercontent.com/49790257/182006754-fc775518-370b-4439-9bab-c320ec45de2c.png">
 
