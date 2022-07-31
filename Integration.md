@@ -133,7 +133,7 @@ e.g.
             {
               "dayOfWeek": "WEDNESDAY",
               "timeRange": ["8:30", "9:20"]
-            }
+            },
             {
               "dayOfWeek": "FRIDAY",
               "timeRange": ["8:30", "9:20"]
