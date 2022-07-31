@@ -1,0 +1,17 @@
+# User APIs
+## POST api/login/
+Authenticates the user’s credentials against the database, and returns a Sliding JWT token (valid for 24H). Subsequent requests require this token in the header.
+
+Body
+```
+{
+    "username": "admin",
+    "password": "admin"
+}
+```
+
+# Courses APIs
+
+# Preference APIs
+
+# Schedule APIs
