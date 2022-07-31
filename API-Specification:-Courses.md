@@ -153,9 +153,9 @@ POST /api/courses/
 | course_title | string | title for course | Required | 
 | pengRequired | json | indicates if professor needs a PENG to teach for the semester | Required | 
 | year_required | int | year required for student to enroll in class | Required |
-| fall_sections | A_CourseSection | Information about a course section | Optional | 
-| spring_sections | A_CourseSection | Information about a course section | Optional | 
-| summer_sections | A_CourseSection | Information about a course section | Optional | 
+| fall_sections | courseSection | Information about a course section | Optional | 
+| spring_sections | courseSection | Information about a course section | Optional | 
+| summer_sections | courseSection | Information about a course section | Optional | 
 
 ### _Example Request Data_
 ```
@@ -303,9 +303,9 @@ POST /api/courses/{course_code}
 | course_title | string | title for course | Required | 
 | pengRequired | json | indicates if professor needs a PENG to teach for the semester | Required | 
 | year_required | int | year required for student to enroll in class | Required |
-| fall_sections | A_CourseSection | Information about a course section | Optional | 
-| spring_sections | A_CourseSection | Information about a course section | Optional | 
-| summer_sections | A_CourseSection | Information about a course section | Optional | 
+| fall_sections | courseSection | Information about a course section | Optional | 
+| spring_sections | courseSection | Information about a course section | Optional | 
+| summer_sections | courseSection | Information about a course section | Optional | 
 
 ### _Example Request Data_
 ```
@@ -339,9 +339,9 @@ POST /api/courses/{course_code}
 | course_title | string | title for course | 
 | pengRequired | json | indicates if professor needs a PENG to teach for the semester |
 | year_required | int | year required for student to enroll in class |
-| fall_sections | A_CourseSection | Information about a course section |
-| spring_sections | A_CourseSection | Information about a course section |
-| summer_sections | A_CourseSection | Information about a course section |
+| fall_sections | courseSection | Information about a course section |
+| spring_sections | courseSection | Information about a course section |
+| summer_sections | courseSection | Information about a course section |
 
 ### _Example Response_
 **Success**
