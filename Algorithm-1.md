@@ -1,13 +1,14 @@
 # Design
-Algorithm 1 assigns professor and timeslots to courses for one scheduling year, according to a set of hard and soft constraints. It takes as input a set of course sections to schedule, where each section has been assigned to a semester, and a set of professors that can be assigned, including their qualifications and teaching preferences. Algorithm 1 is implemented as a python package called 'coursescheduler' which can be installed from pypi.
+Algorithm 1 assigns professor and timeslots to courses for one scheduling year, according to a set of hard and soft constraints. It takes as input a set of course sections to schedule, where each section has been assigned to a semester, and a set of professors that can be assigned, including their qualifications and teaching preferences. Algorithm 1 is implemented as a Python package called 'coursescheduler' which can be installed from [PyPi](https://pypi.org/project/coursescheduler/).
 
 ## Technologies Used
+- <code>Python</code> for code
 - <code>pytest</code> for testing
 - <code>flake8</code> for linting
 - <code>black</code> for code formatting
 
 ## Architecture
-The algorithm uses constraint satisfaction programming to generate the schedule. In constraint satisfaction programming, a problem is modelled as a constraint satisfaction problem (CSP), then solved using a search algorithm. A CSP consists of the following elements:
+The algorithm uses constraint satisfaction programming to generate the schedule. In constraint satisfaction programming, a problem is modeled as a constraint satisfaction problem (CSP), then solved using a search algorithm. A CSP consists of the following elements:
 - A set of variables
 - A set of possible values (domain) for each variable
 - A set of constraints on how values can be assigned to variables
@@ -42,20 +43,22 @@ The algorithm is executed by calling <code>coursescheduler.generate_schedule()</
 7. Convert internal data structures to output conforming to API specification
 8. On success, return generated schedule; otherwise return descriptive error message.
 
-The algorithm decomposes the problem into two CSPs: in the first, professors are assigned to courses; and in the second, timeslots are assigned to courses. Each CSP is solved by first finding a solution satisfying all hard constraints, then optimizing on the result to increase the satisfaction of soft constraints.
+The algorithm decomposes the problem into two CSPs:
+1. Assignment of Professors to Courses 
+2. Assignment of Timeslots to Courses
 
-The stages above are executed in a thread; if an error or timeout occurs, the thread terminates and returns an error message. These stages are detailed in the next section.
+Each CSP is solved by first finding a solution satisfying all hard constraints, then optimizing on the result to increase the satisfaction of soft constraints.
+
+The stages above are executed in a thread. If an error or timeout occurs, the thread terminates and returns an error message. These stages are detailed in the next section.
 
 Dataflow Diagram:
-<img width="1063" alt="Screen Shot 2022-07-31 at 1 42 17 PM" src="https://user-images.githubusercontent.com/49790257/182044591-71ee34f0-3078-43e8-bc13-3a87b49a6a5b.png">
-
-
+<img width="1063" alt="data flow of scheduling algorithm" src="https://user-images.githubusercontent.com/49790257/182044591-71ee34f0-3078-43e8-bc13-3a87b49a6a5b.png">
   
 ## Execution Stages
 ### Input Validation
-This stage checks if the input conforms to the API specification. If the input does not conform, an exception is thrown with a descriptive error message. This prevents the algorithm from executing on erroneous input, which makes it easy to tell if errors are caused by incorrect input formatting, or by the algorithm itself.<br>
+This stage checks if the input conforms to the [API specification](https://docs.google.com/document/d/163L7pv6w5Z38rUrl2EwRJq-A9ZLllCIO9uYbUkdxi2s/edit#) agreed to with our sibling company, company 1. If the input does not conform, an exception is thrown with a descriptive error message. This prevents the algorithm from executing on erroneous input, which makes it easy to tell if errors are caused by incorrect input formatting or by the algorithm itself.
 
-Further documentation can be found in the code: [models.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/models.py)
+The implementation of the schemas can be found here: [models.py](https://github.com/seng499-company2/algorithm1/blob/main/src/coursescheduler/models.py)
 
 ### Conversion to Internal Data Structures
 This stage converts the inputs into data structures optimized for use by the algorithm. This improves the efficiency and readability of the algorithm, and helps decouple the algorithm from changes made to the API specification.<br>
@@ -88,31 +91,31 @@ Further documentation can be found in the code: [datamodels.py](https://github.c
 ## Directory Structure
 ```
 /
-├── .github/workflows                  #CI github workflow
+├── .github/workflows                  # CI github workflow
 ├── src                   
 │   ├── coursescheduler    
 │   │   ├── temp_json_input      
-│   │   │   ├── professor_object.json  #Mock professor input  
-│   │   │   └── schedule_object.json   #Mock course input 
+│   │   │   ├── professor_object.json  # Mock professor input  
+│   │   │   └── schedule_object.json   # Mock course input 
 │   │   ├── __init__.py 
-│   │   ├── constraints.py             #Constraint classes
-│   │   ├── csp.py                     #CSP class, search algorithms
-│   │   ├── datamodels.py              #Conversions to and from internal data structures
-│   │   ├── models.py                  #Input validation
-│   │   ├── scheduler.py               #Configuration and execution of algorithm.
+│   │   ├── constraints.py             # Constraint classes
+│   │   ├── csp.py                     # CSP class, search algorithms
+│   │   ├── datamodels.py              # Conversions to and from internal data structures
+│   │   ├── models.py                  # Input validation
+│   │   ├── scheduler.py               # Configuration and execution of algorithm.
 │   │   └── verifyconstraints.py               
-│   └── local_dev.py                   #For debugging, quick testing 
-└── tests                              #Test suite.
+│   └── local_dev.py                   # For debugging, quick testing 
+└── tests                              # Test suite.
 .gitignore
 LICENSE
 README.md                  
-pyproject.toml             #Used for setup.py to hold dependencies 
-requirements.txt           #Package dependencies
-setup.py                   #Used for building package for pypi
+pyproject.toml                         # Used for setup.py to hold dependencies 
+requirements.txt                       # Package dependencies
+setup.py                               # Used for building package for pypi
 ```
 ## Design Decisions 
 ### Constraint Satisfaction Programming
-Constraint satisfaction programming was selected from a variety of candidate approaches due to its flexibility and ease of implementation: CSP code is very modular, and can me modified easily to include many constraints and search algorithms. The backtracking search with variable- and value-selection heuristics was chosen to solve for hard constraints since it was the simplest approach likely to meet our performance expectations. The local search was chosen for soft constraints since it was relatively straightforward to implement and produced good results. The majority of the execution time is currently spent on the local search; future work could involve improving its efficiency.
+Constraint satisfaction programming was selected from a variety of candidate approaches due to its flexibility and ease of implementation: CSP code is very modular and can be modified easily to include many constraints and search algorithms. The backtracking search with variable- and value-selection heuristics was chosen to solve for hard constraints since it was the simplest approach likely to meet our performance expectations. The local search was chosen for soft constraints since it was relatively straightforward to implement and produced good results. The majority of the execution time is currently spent on the local search; future work could involve improving its efficiency.
 
 ### Problem Decomposition
 The scheduling problem is decomposed into two CSPs to improve performance, since this decomposition greatly reduces the size of the search space for the backtracking search. Local search is used to optimize for soft constraints, since backtracking search does not easily accommodate soft constraints. 
@@ -161,17 +164,23 @@ Setup instructions for development and testing can be found in the [README](http
 To debug and test without having to rebuild the package, run [local_dev.py](https://github.com/seng499-company2/algorithm1/blob/main/src/local_dev.py). This executes <code>generate_schedule()</code> using the mock inputs in the [temp_json_input](https://github.com/seng499-company2/algorithm1/tree/main/src/coursescheduler/temp_json_input) directory.
 
 ## CI
-Github actions is used for continuous integration (CI). The configuration yaml file can be found in the [.github/workflows](https://github.com/seng499-company2/algorithm1/tree/main/.github/workflows) directory.
+GitHub actions is used for continuous integration (CI). The configuration YAML file can be found in the [.github/workflows](https://github.com/seng499-company2/algorithm1/tree/main/.github/workflows) directory.
 
 ## Deployment
-. . . 
+To deploy an update to the package, one must first update the version in `setup.py`, then run the following two commands:
+```bash
+$ python -m build
+$ python -m twine upload --repository pypi dist/*<version number>*
+```
+You must be added as a contributor to the PyPi package to push a package release.
+
+For _future developers_, we included a PR to add a workflow for continuous deployment and left it open.
 
 ## Outputs
 ### Good Inputs
 If the algorithm is passed an input following the algorithm specification document, found here: [Algorithm Specification](https://docs.google.com/document/d/163L7pv6w5Z38rUrl2EwRJq-A9ZLllCIO9uYbUkdxi2s/edit?usp=sharing). The algorithm will output a valid schedule for the following calendar year (fall, spring, summer).
 
-More information about inputs and Backend to Algorithm 1 integration can be found here [[Integration|Integration]]
-
+More information about inputs and Backend to Algorithm 1 integration can be found here: [[Integration|Integration]].
 
 ## Style Guide
 Python programming using [PEP-8](https://pep8.org/)
