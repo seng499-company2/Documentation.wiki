@@ -4,7 +4,10 @@ The client-facing system.
 ## Design
 
 ### Technologies used
-- In README
+Node.js
+React
+Next.js
+Chakra UI
 
 ### Architecture
 - Sends request to the backend from the client (browser)
