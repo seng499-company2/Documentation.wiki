@@ -12,7 +12,7 @@ Cross-Origin Resource Sharing (CORS) is used to safely share resources between t
 # Plug and Play
 The system is able to plug and play the Algorithm 1 and Algorithm 2 system from company 1. The backend is able to interchange between company 2 (our company) and company 1 algorithms. 
 
-The backend sends the same formatted data for company 1's algorithm 1 and 2, and receives a generated schedule in return. 
+The backend sends the same formatted data for company 1's algorithm 1 and 2, and receives a generated schedule in return. Since Company 1's algorithms uses Pypi packages, the backend can specify which package to use to generate the schedule. More information can be found in [alg_data_generator.py](https://github.com/seng499-company2/back-end/blob/main/schedule/alg_data_generator.py)
 
 
 # Backend to Algorithm 1
