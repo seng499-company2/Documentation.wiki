@@ -61,11 +61,27 @@ Copy the example local environment variables to `.env.local` so they can be used
 ```bash
 cp .example.env.local .env.local
 ```
-- See README (copy instructions here)
-- Add `cp .example.env.local .env.local` command to instructions (provides API URL to app)
+To lint the code, run the following command:
 
+```bash
+npm run lint
+```
+
+This also checks for `prettier` formatting. To explicitly format the code with `prettier`, run the following command:
+
+```bash
+npm run prettier
+```
+
+It's recommended to enable the `prettier` plugin in VS Code to automatically format the code when you save it. See [this page](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) or [this one](https://www.digitalocean.com/community/tutorials/code-formatting-with-prettier-in-visual-studio-code) for more information.
 ### Running Locally
-- See README (copy instructions here, pretty much just `npm run dev`)
+Run the following command to start the development server:
+
+```bash
+npm run dev
+```
+
+And you're done! See the app running at [http://localhost:3000](http://localhost:3000).
 
 ### Testing
 - No automated testing. For future: [Playwright](https://playwright.dev/) is a good E2E testing library, [Jest](https://jestjs.io/) or [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) are good for unit/integration tests.
