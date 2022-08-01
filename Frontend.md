@@ -4,10 +4,9 @@ The client-facing system. Contains five main pages. Login, courses page, profess
 ## Design
 
 ### Technologies used
-- Node.js 
-- React
-- Next.js
-- Chakra UI
+- NodeJS 
+- ReactJS
+- NextJS
 
 ### Architecture
 - Sends request to the backend from the client (browser)
@@ -27,7 +26,6 @@ Deployed as containerized NextJS applications to [Google Cloud Run](https://clou
 Node.js is required (includes npm). You can download it here: [https://nodejs.org/en/download/](https://nodejs.org/en/download/). LTS will work.
 
 ### Install
-
 To install the dependencies, run the following command in the root directory of the project:
 
 ```bash
@@ -35,7 +33,6 @@ npm ci
 ```
 
 ### Production Build
-
 To generate the production build, run the following command in the root directory of the project:
 
 ```bash
@@ -43,13 +40,11 @@ npm run build
 ```
 
 To run the build production app, run
-
 ```bash
 npm start
 ```
 
 ### Development
-
 Ensure the dependencies are installed.
 
 ```bash
@@ -74,6 +69,7 @@ npm run prettier
 ```
 
 It's recommended to enable the `prettier` plugin in VS Code to automatically format the code when you save it. See [this page](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) or [this one](https://www.digitalocean.com/community/tutorials/code-formatting-with-prettier-in-visual-studio-code) for more information.
+
 ### Running Locally
 Run the following command to start the development server:
 
@@ -85,6 +81,7 @@ And you're done! See the app running at [http://localhost:3000](http://localhost
 
 ### Testing
 - No automated testing. For future: [Playwright](https://playwright.dev/) is a good E2E testing library, [Jest](https://jestjs.io/) or [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) are good for unit/integration tests.
+
 ### Deployment
 - Pushes (merged PRs, ideally) to dev or main trigger deployments.
 
@@ -104,12 +101,10 @@ Deploys a containerized app to GCR
 The two deployed apps for the dev and main branches
 
 ![Screenshot 2022-07-30 094836](https://user-images.githubusercontent.com/38937780/181933707-1e8d905d-c415-4161-85d2-529a9fa1871d.jpg)
-Metrics (move to Appendix?)
+Metrics
 
 ![Screenshot 2022-07-30 094958](https://user-images.githubusercontent.com/38937780/181933714-2991e388-2aa5-404b-914b-558c174f6394.jpg)
-Logs (appendix?)
-
-
+Logs
 
 
 ### Style Guide 
