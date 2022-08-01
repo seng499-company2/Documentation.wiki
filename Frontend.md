@@ -26,7 +26,41 @@ Deployed as containerized NextJS applications to [Google Cloud Run](https://clou
 ### Prerequisites
 - In README (NodeJS etc...)
 
-### Setup
+### Install
+
+To install the dependencies, run the following command in the root directory of the project:
+
+```bash
+npm ci
+```
+
+### Production Build
+
+To generate the production build, run the following command in the root directory of the project:
+
+```bash
+npm run build
+```
+
+To run the build production app, run
+
+```bash
+npm start
+```
+
+### Development
+
+Ensure the dependencies are installed.
+
+```bash
+npm ci
+```
+
+Copy the example local environment variables to `.env.local` so they can be used by NextJS. Modify the variables as necessary. The NextJS server must be restarted to use any changed environment variables.
+
+```bash
+cp .example.env.local .env.local
+```
 - See README (copy instructions here)
 - Add `cp .example.env.local .env.local` command to instructions (provides API URL to app)
 
@@ -51,7 +85,7 @@ https://github.com/seng499-company2/front-end/blob/main/.github/workflows/cloud-
 Deploys a containerized app to GCR
 
 ![Screenshot 2022-07-30 095032](https://user-images.githubusercontent.com/38937780/181933718-f63a5d90-5fe6-4e65-8442-48552892fd1a.jpg)
-The two deployed apps for dev and main branches
+The two deployed apps for the dev and main branches
 
 ![Screenshot 2022-07-30 094836](https://user-images.githubusercontent.com/38937780/181933707-1e8d905d-c415-4161-85d2-529a9fa1871d.jpg)
 Metrics (move to Appendix?)
