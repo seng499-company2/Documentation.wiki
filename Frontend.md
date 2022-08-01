@@ -24,7 +24,7 @@ Deployed as containerized NextJS applications to [Google Cloud Run](https://clou
 ## Development
 
 ### Prerequisites
-- In README (NodeJS etc...)
+Node.js is required (includes npm). You can download it here: [https://nodejs.org/en/download/](https://nodejs.org/en/download/). LTS will work.
 
 ### Install
 
