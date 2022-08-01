@@ -113,4 +113,5 @@ Logs (appendix?)
 
 
 ### Style Guide 
-prettier, config here https://github.com/seng499-company2/front-end/blob/main/.prettierrc)
+Code style uses prettier. It is configured here: (https://github.com/seng499-company2/front-end/blob/main/.prettierrc)
+Component styling uses chakra UI. Colours and theme are configured here: (https://github.com/seng499-company2/front-end/blob/main/src/theme.tsx)
