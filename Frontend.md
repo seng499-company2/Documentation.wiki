@@ -1,5 +1,5 @@
 # Frontend
-The client-facing system.
+The client-facing system. Contains five main pages. Login, courses page, professors page, preferences form and schedule page.
 
 ## Design
 
