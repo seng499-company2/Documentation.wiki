@@ -16,7 +16,7 @@ This document contains information about the following schedule API(s):
 
 
 ## Generate Schedule 
-Generate a schedule using a company's algorithm.
+Generate a schedule using a either company 1 or 2 algorithms.
 
 ### Authentication and Permissions
 N/A
@@ -24,7 +24,8 @@ N/A
 ### URL
 GET /schedule/{year}/{semester}/{company-id}*
 
-_*Please note:_ that year and semester are not taken into consideration, just company id.
+_*Please note:_ year and semester are not taken into consideration. Only company id is used to indicate to backend which company algorithm packages should be used to generate the schedule. This was done in order to support plug and play. 
+
 
 ### Request Form Data
 N/A
