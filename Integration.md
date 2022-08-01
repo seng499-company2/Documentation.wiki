@@ -10,7 +10,7 @@ Here are all of the available APIs for the scheduling system. It is broken up by
 Cross-Origin Resource Sharing (CORS) is used to safely share resources between the frontend and backend systems. The backend/response Access-Control-Allow-Origin header allows the frontend origin to access its resources.
 
 # Plug and Play
-The system is able to plug and play the Algorithm 1 and Algorithm 2 system from company 1. The backend is able to interchange between company 2 (our company) and company 1 algorithms. Within the [generate schedule](https://github.com/seng499-company2/Documentation/wiki/API-Specification:-Schedule#generate-schedule) endpoint, a user is able to specify which company's algorithm to use by setting the company id in the URL path to 1 or 2 for company 1 or company 2, respectively. 
+The system is able to plug and play the Algorithm 1 and Algorithm 2 system from company 1. The backend is able to interchange between company 2 (our company) and company 1 algorithms. Within the [generate schedule endpoint](https://github.com/seng499-company2/Documentation/wiki/API-Specification:-Schedule#generate-schedule), a user is able to specify which company's algorithm to use by setting the company id in the URL path to 1 for company 1 or 2 for company 2. 
 
 The backend sends the same formatted data for company 1's algorithm 1 and 2, and receives a generated schedule in return. Since Company 1's algorithms uses Pypi packages, the backend can specify which package to use to generate the schedule. More information can be found in [schedule views.py](https://github.com/seng499-company2/back-end/blob/main/schedule/views.py)
 
